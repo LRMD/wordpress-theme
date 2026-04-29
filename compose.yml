@@ -1,0 +1,109 @@
+# Podman-compatible local development environment for lrmd-theme
+# Requirements: podman, podman-compose
+#
+# Usage:
+#   podman-compose up -d
+#   Wait ~60 s for the setup service to finish, then open:
+#     Site:  http://localhost:8081
+#     Admin: http://localhost:8081/wp-admin  (admin / admin)
+#
+# Teardown (removes all data):
+#   podman-compose down -v
+#
+# Note: the lrmd-theme/ directory must exist before running this file.
+#   It is created as part of Phase 1 of the implementation plan.
+#   If the theme directory is absent the setup service will print a warning
+#   and skip theme activation — activate manually in WP Admin once Phase 1
+#   files are in place.
+#
+# WordPress image tag: 6.9.4-php8.2-apache
+#   If this exact tag is not yet published on Docker Hub, replace it with
+#   the nearest available tag: wordpress:6-php8.2-apache
+
+services:
+
+  db:
+    image: docker.io/library/mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  wordpress:
+    image: docker.io/library/wordpress:6.9.4-php8.2-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8081:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - ./wp-data:/var/www/html:z
+      - ./lrmd-theme:/var/www/html/wp-content/themes/lrmd-theme:z
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost/wp-includes/version.php"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  setup:
+    image: docker.io/library/wordpress:cli-php8.2
+    user: '33'
+    restart: "no"
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - ./wp-data:/var/www/html:z
+      - ./lrmd-theme:/var/www/html/wp-content/themes/lrmd-theme:z
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+
+        if ! wp core is-installed --allow-root 2>/dev/null; then
+          wp core install \
+            --url=http://localhost:8081 \
+            --title='LRMD – Lietuvos radijo mėgėjų draugija' \
+            --admin_user=admin \
+            --admin_password=admin \
+            --admin_email=admin@lrmd.local \
+            --skip-email \
+            --allow-root
+        fi
+
+        wp plugin install polylang --activate --allow-root
+        wp plugin install gdpr-cookie-compliance --activate --allow-root
+
+        wp option set blogdescription 'Lietuvos radijo mėgėjų draugija' --allow-root
+        wp rewrite structure '/%year%/%postname%/' --allow-root
+        wp rewrite flush --allow-root
+
+        if wp theme is-installed lrmd-theme --allow-root 2>/dev/null; then
+          wp theme activate lrmd-theme --allow-root
+        else
+          echo "lrmd-theme not yet available — activate manually after Phase 1."
+        fi
+
+volumes:
+  db_data:
