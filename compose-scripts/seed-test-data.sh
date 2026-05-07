@@ -91,50 +91,62 @@ echo "$POSTS" | while IFS='|' read -r title slug excerpt content; do
 done
 
 # ---------------------------------------------------------------------------
-# Navigation menus
+# Navigation menu items
 # ---------------------------------------------------------------------------
-echo "[seed] Creating navigation menus..."
+# The theme bootstrap (lrmd-theme/functions.php → lrmd_bootstrap_menus) creates
+# the three theme-managed menus (Main Menu, Divisions, Quick Links) and assigns
+# them to locations on theme activation. The seed only populates items, matched
+# by URL so re-runs are idempotent and won't duplicate. Informational Menu is
+# not theme-managed and is created here for dev convenience.
+echo "[seed] Ensuring navigation menu items..."
 
-if ! $WP menu list --fields=name 2>/dev/null | grep -qx "Main Menu"; then
-    $WP menu create "Main Menu"
-    $WP menu item add-custom "Main Menu" "Naujienos" "/"
-    $WP menu item add-custom "Main Menu" "Valdyba" "/valdyba"
-    $WP menu item add-custom "Main Menu" "QSL biuras" "/qsl-biuras"
-    $WP menu item add-custom "Main Menu" "Jaunimas" "/jaunimas"
-    $WP menu item add-custom "Main Menu" "Nariai" "/nariai"
-    $WP menu item add-custom "Main Menu" "Varžybos" "/varzybos"
-    $WP menu item add-custom "Main Menu" "Apdovanojimai" "/apdovanojimai"
-    $WP menu location assign "Main Menu" primary
-    echo "[seed]   created 'Main Menu' and assigned to primary."
-else
-    echo "[seed]   menu 'Main Menu' exists."
-fi
+add_menu_item_if_missing() {
+    menu=$1
+    title=$2
+    url=$3
+    if $WP menu item list "$menu" --fields=url --format=csv 2>/dev/null \
+        | tail -n +2 \
+        | grep -Fxq "$url"; then
+        return
+    fi
+    $WP menu item add-custom "$menu" "$title" "$url" >/dev/null
+    echo "[seed]   added '$title' to '$menu'."
+}
 
+# Theme-managed: Main Menu (location: primary)
+add_menu_item_if_missing "Main Menu" "Naujienos" "/"
+add_menu_item_if_missing "Main Menu" "Valdyba" "/valdyba"
+add_menu_item_if_missing "Main Menu" "QSL biuras" "/qsl-biuras"
+add_menu_item_if_missing "Main Menu" "Jaunimas" "/jaunimas"
+add_menu_item_if_missing "Main Menu" "Nariai" "/nariai"
+add_menu_item_if_missing "Main Menu" "Varžybos" "/varzybos"
+add_menu_item_if_missing "Main Menu" "Apdovanojimai" "/apdovanojimai"
+
+# Theme-managed: Divisions (location: section-valdyba)
+add_menu_item_if_missing "Divisions" "Prezidentas" "/valdyba#prezidentas"
+add_menu_item_if_missing "Divisions" "Sekretorius" "/valdyba#sekretorius"
+add_menu_item_if_missing "Divisions" "Iždininkas" "/valdyba#izdininkas"
+add_menu_item_if_missing "Divisions" "TB" "/tb-trafikai"
+add_menu_item_if_missing "Divisions" "UTB" "/utb"
+add_menu_item_if_missing "Divisions" "ARDF" "/ardf"
+
+# Theme-managed: Quick Links (location: sidebar-quick-links)
+add_menu_item_if_missing "Quick Links" "QSL biuras" "/qsl-biuras"
+add_menu_item_if_missing "Quick Links" "LY QTC žurnalas" "/ly-qtc"
+add_menu_item_if_missing "Quick Links" "ARDF varžybos" "/ardf"
+add_menu_item_if_missing "Quick Links" "Diplomų programa" "/diplomai"
+add_menu_item_if_missing "Quick Links" "Kas mes esame?" "/kas-mes-esame"
+
+# Dev-only: Informational Menu (location: footer) — not theme-bootstrapped.
 if ! $WP menu list --fields=name 2>/dev/null | grep -qx "Informational Menu"; then
-    $WP menu create "Informational Menu"
-    $WP menu item add-custom "Informational Menu" "Kas mes esame" "/kas-mes-esame"
-    $WP menu item add-custom "Informational Menu" "Archyvas" "/archyvas"
-    $WP menu item add-custom "Informational Menu" "Sąskrydžiai" "/saskrydziai"
-    $WP menu item add-custom "Informational Menu" "Nuorodos" "/nuorodos"
-    $WP menu location assign "Informational Menu" footer
+    $WP menu create "Informational Menu" >/dev/null
+    $WP menu location assign "Informational Menu" footer >/dev/null
     echo "[seed]   created 'Informational Menu' and assigned to footer."
-else
-    echo "[seed]   menu 'Informational Menu' exists."
 fi
-
-if ! $WP menu list --fields=name 2>/dev/null | grep -qx "Divisions"; then
-    $WP menu create "Divisions"
-    $WP menu item add-custom "Divisions" "Prezidentas" "/valdyba#prezidentas"
-    $WP menu item add-custom "Divisions" "Sekretorius" "/valdyba#sekretorius"
-    $WP menu item add-custom "Divisions" "Iždininkas" "/valdyba#izdininkas"
-    $WP menu item add-custom "Divisions" "TB" "/tb-trafikai"
-    $WP menu item add-custom "Divisions" "UTB" "/utb"
-    $WP menu item add-custom "Divisions" "ARDF" "/ardf"
-    $WP menu location assign "Divisions" section-valdyba
-    echo "[seed]   created 'Divisions' and assigned to section-valdyba."
-else
-    echo "[seed]   menu 'Divisions' exists."
-fi
+add_menu_item_if_missing "Informational Menu" "Kas mes esame" "/kas-mes-esame"
+add_menu_item_if_missing "Informational Menu" "Archyvas" "/archyvas"
+add_menu_item_if_missing "Informational Menu" "Sąskrydžiai" "/saskrydziai"
+add_menu_item_if_missing "Informational Menu" "Nuorodos" "/nuorodos"
 
 # ---------------------------------------------------------------------------
 # Polylang: tag LT content + create linked EN translations

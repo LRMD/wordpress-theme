@@ -19,15 +19,9 @@
 	<!-- wp:group {"className":"header-actions","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"flex","flexWrap":"nowrap","alignItems":"center","justifyContent":"right"}} -->
 	<div class="wp-block-group header-actions">
 
-		<!-- wp:navigation {"overlayMenu":"mobile","textColor":"white","style":{"typography":{"fontFamily":"var:preset|font-family|nav","fontSize":"16px"}},"layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} -->
-		<!-- wp:navigation-link {"label":"Naujienos","url":"/"} /-->
-		<!-- wp:navigation-link {"label":"Valdyba","url":"/valdyba"} /-->
-		<!-- wp:navigation-link {"label":"QSL biuras","url":"/qsl-biuras"} /-->
-		<!-- wp:navigation-link {"label":"Jaunimas","url":"/jaunimas"} /-->
-		<!-- wp:navigation-link {"label":"Nariai","url":"/nariai"} /-->
-		<!-- wp:navigation-link {"label":"Varžybos","url":"/varzybos"} /-->
-		<!-- wp:navigation-link {"label":"Apdovanojimai","url":"/apdovanojimai"} /-->
-		<!-- /wp:navigation -->
+		<!-- wp:shortcode -->
+		[lrmd_menu location="primary" responsive="true"]
+		<!-- /wp:shortcode -->
 
 		<!-- wp:shortcode -->
 		[lrmd_language_switcher]

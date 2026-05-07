@@ -19,15 +19,158 @@ add_action('after_setup_theme', function (): void {
     });
 
     register_nav_menus([
-        'primary'             => __('Pagrindinis meniu',      'lrmd-theme'),
-        'section-ardf'        => __('ARDF skyrelio meniu',    'lrmd-theme'),
-        'section-utb'         => __('UTB skyrelio meniu',     'lrmd-theme'),
-        'section-tb'          => __('TB skyrelio meniu',      'lrmd-theme'),
-        'section-valdyba'     => __('Valdybos skyrelio meniu','lrmd-theme'),
-        'section-diplomai'    => __('Diplomų skyrelio meniu', 'lrmd-theme'),
-        'section-saskrydziai' => __('Sąskrydžių meniu',       'lrmd-theme'),
-        'footer'              => __('Apatinis meniu',          'lrmd-theme'),
+        'primary'              => __('Pagrindinis meniu',       'lrmd-theme'),
+        'section-ardf'         => __('ARDF skyrelio meniu',     'lrmd-theme'),
+        'section-utb'          => __('UTB skyrelio meniu',      'lrmd-theme'),
+        'section-tb'           => __('TB skyrelio meniu',       'lrmd-theme'),
+        'section-valdyba'      => __('Valdybos skyrelio meniu', 'lrmd-theme'),
+        'section-diplomai'     => __('Diplomų skyrelio meniu',  'lrmd-theme'),
+        'section-saskrydziai'  => __('Sąskrydžių meniu',        'lrmd-theme'),
+        'sidebar-quick-links'  => __('Greitų nuorodų meniu',    'lrmd-theme'),
+        'footer'               => __('Apatinis meniu',          'lrmd-theme'),
     ]);
+});
+
+// Bootstrap default classic menus: create empty menus and assign to locations.
+// Items are NOT seeded — editors populate via Appearance → Menus, dev populates
+// via compose-scripts/seed-test-data.sh. Hooked to init so missing menus or
+// missing location assignments are self-healed on every request; the function
+// is idempotent and only writes when something actually needs updating.
+function lrmd_bootstrap_menus(): void
+{
+    $defaults = [
+        'Main Menu'   => 'primary',
+        'Divisions'   => 'section-valdyba',
+        'Quick Links' => 'sidebar-quick-links',
+    ];
+
+    $locations = (array) get_theme_mod('nav_menu_locations', []);
+    $changed = false;
+
+    foreach ($defaults as $name => $location) {
+        $menu = wp_get_nav_menu_object($name);
+        if (!$menu) {
+            $id = wp_create_nav_menu($name);
+            if (is_wp_error($id)) {
+                continue;
+            }
+            $menu = wp_get_nav_menu_object($id);
+            if (!$menu) {
+                continue;
+            }
+        }
+        if (($locations[$location] ?? null) !== (int) $menu->term_id) {
+            $locations[$location] = (int) $menu->term_id;
+            $changed = true;
+        }
+    }
+
+    if ($changed) {
+        set_theme_mod('nav_menu_locations', $locations);
+    }
+}
+add_action('init', 'lrmd_bootstrap_menus');
+
+// Bypass wpautop for core/shortcode blocks that contain [lrmd_menu]. The
+// default core/shortcode render is `wpautop(do_shortcode(...))`, which corrupts
+// the menu's mixed inline/block markup with stray <p> tags. Other shortcodes
+// (e.g. [lrmd_language_switcher]) are unaffected.
+add_filter('pre_render_block', function ($pre_render, $block) {
+    if (
+        ($block['blockName'] ?? '') === 'core/shortcode'
+        && is_string($block['innerHTML'] ?? null)
+        && strpos($block['innerHTML'], '[lrmd_menu') !== false
+    ) {
+        return do_shortcode(shortcode_unautop($block['innerHTML']));
+    }
+    return $pre_render;
+}, 10, 2);
+
+// [lrmd_menu location="..."] / [lrmd_menu name="..."] — render a classic menu
+// with markup compatible with the theme's existing .wp-block-navigation CSS.
+// Optional title="..." wraps the output in a .section-nav-sidebar block.
+// Optional responsive="true" wraps the output in a hamburger toggle (used by header).
+add_shortcode('lrmd_menu', function ($atts): string {
+    $atts = shortcode_atts([
+        'location'   => '',
+        'name'       => '',
+        'title'      => '',
+        'responsive' => 'false',
+    ], $atts, 'lrmd_menu');
+
+    if ($atts['location'] === '' && $atts['name'] === '') {
+        return '';
+    }
+
+    $li_filter = function ($classes) {
+        $classes[] = 'wp-block-navigation-item';
+        return $classes;
+    };
+    $a_filter = function ($attrs) {
+        $existing = isset($attrs['class']) ? $attrs['class'] . ' ' : '';
+        $attrs['class'] = trim($existing . 'wp-block-navigation-item__content');
+        return $attrs;
+    };
+    add_filter('nav_menu_css_class', $li_filter);
+    add_filter('nav_menu_link_attributes', $a_filter);
+
+    $args = [
+        'echo'            => false,
+        'fallback_cb'     => false,
+        'container'       => 'nav',
+        'container_class' => 'wp-block-navigation',
+        'menu_class'      => 'wp-block-navigation__container',
+        'items_wrap'      => '<ul class="%2$s">%3$s</ul>',
+    ];
+    if ($atts['location'] !== '') {
+        // Resolve the location → menu_id from the raw theme_mods option, bypassing
+        // Polylang's `theme_mod_nav_menu_locations` filter that zeroes out
+        // unmapped locations on the frontend. Pass menu_id directly to wp_nav_menu
+        // so the location lookup never triggers that filter.
+        $mods = get_option('theme_mods_' . get_stylesheet());
+        $loc_map = (is_array($mods) && isset($mods['nav_menu_locations']) && is_array($mods['nav_menu_locations']))
+            ? $mods['nav_menu_locations']
+            : [];
+        $menu_id = (int) ($loc_map[$atts['location']] ?? 0);
+        if ($menu_id > 0) {
+            $args['menu'] = $menu_id;
+        } else {
+            $args['theme_location'] = $atts['location'];
+        }
+    } else {
+        $args['menu'] = $atts['name'];
+    }
+
+    $menu_html = (string) wp_nav_menu($args);
+
+    remove_filter('nav_menu_css_class', $li_filter);
+    remove_filter('nav_menu_link_attributes', $a_filter);
+
+    if ($menu_html === '') {
+        return '';
+    }
+
+    if ($atts['responsive'] === 'true') {
+        // CSS-only hamburger: hidden checkbox + label sibling toggles the panel
+        // via .lrmd-nav-toggle-input:checked ~ .lrmd-nav-panel rule in theme.css.
+        return '<div class="lrmd-main-nav">'
+             . '<input type="checkbox" id="lrmd-nav-toggle" class="lrmd-nav-toggle-input" aria-hidden="true" tabindex="-1" />'
+             . '<label for="lrmd-nav-toggle" class="lrmd-nav-toggle" role="button" tabindex="0" aria-label="' . esc_attr__('Meniu', 'lrmd-theme') . '">'
+             . '<span class="lrmd-nav-toggle-icon" aria-hidden="true">☰</span>'
+             . '<span class="lrmd-nav-toggle-icon-close" aria-hidden="true">✕</span>'
+             . '</label>'
+             . '<div class="lrmd-nav-panel">' . $menu_html . '</div>'
+             . '</div>';
+    }
+
+    if ($atts['title'] !== '') {
+        return '<div class="wp-block-group section-nav-sidebar">'
+             . '<h3 class="wp-block-heading section-nav-title">' . esc_html($atts['title']) . '</h3>'
+             . $menu_html
+             . '</div>';
+    }
+
+    return $menu_html;
 });
 
 // Import the bundled logo on first activation and set it as the site logo
