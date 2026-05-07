@@ -1,0 +1,75 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group">
+
+	<!-- wp:group {"className":"hero-band","backgroundColor":"navy","align":"full","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group hero-band alignfull has-navy-background-color has-background">
+		<!-- wp:heading {"level":1,"className":"lrmd-hero-title","textColor":"gold","fontFamily":"nav"} -->
+		<h1 class="wp-block-heading lrmd-hero-title has-gold-color has-text-color has-nav-font-family">Lietuvos radijo mėgėjų draugija</h1>
+		<!-- /wp:heading -->
+		<!-- wp:paragraph {"className":"lrmd-hero-tagline","textColor":"light-blue"} -->
+		<p class="has-light-blue-color has-text-color lrmd-hero-tagline">CQ CQ CQ – LY radijo mėgėjai sujungia pasaulį</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- News list -->
+	<!-- wp:group {"className":"lrmd-content-body","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group lrmd-content-body">
+		<!-- wp:columns {"className":"lrmd-section-layout","style":{"spacing":{"blockGap":{"left":"3rem"}}}} -->
+		<div class="wp-block-columns lrmd-section-layout">
+			<!-- wp:column {"width":"70%","className":"lrmd-section-main"} -->
+			<div class="wp-block-column lrmd-section-main" style="flex-basis:70%">
+
+				<!-- wp:heading {"level":2,"className":"lrmd-section-heading","textColor":"navy"} -->
+				<h2 class="wp-block-heading lrmd-section-heading has-navy-color has-text-color">Naujienos</h2>
+				<!-- /wp:heading -->
+
+				<!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"layout":{"type":"default"}} -->
+				<div class="wp-block-query">
+
+					<!-- wp:post-template {"layout":{"type":"default"}} -->
+						<!-- wp:group {"className":"lrmd-list-item","layout":{"type":"constrained"}} -->
+						<div class="wp-block-group lrmd-list-item">
+							<!-- wp:post-date {"textColor":"muted","style":{"typography":{"fontSize":"13px"}}} /-->
+							<!-- wp:post-title {"isLink":true,"level":3,"style":{"typography":{"fontWeight":"400"},"spacing":{"margin":{"top":"0.25rem","bottom":"0.5rem"}}}} /-->
+							<!-- wp:post-excerpt {"moreText":"Skaityti daugiau →","excerptLength":30} /-->
+						</div>
+						<!-- /wp:group -->
+					<!-- /wp:post-template -->
+
+					<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"2rem"}}}} -->
+					<div class="wp-block-query-pagination">
+						<!-- wp:query-pagination-previous /-->
+						<!-- wp:query-pagination-numbers /-->
+						<!-- wp:query-pagination-next /-->
+					</div>
+					<!-- /wp:query-pagination -->
+
+					<!-- wp:query-no-results -->
+						<!-- wp:paragraph -->
+						<p>Įrašų nerasta.</p>
+						<!-- /wp:paragraph -->
+					<!-- /wp:query-no-results -->
+
+				</div>
+				<!-- /wp:query -->
+
+			</div>
+			<!-- /wp:column -->
+			<!-- wp:column {"width":"30%","className":"lrmd-section-aside"} -->
+			<div class="wp-block-column lrmd-section-aside" style="flex-basis:30%">
+				<!-- wp:template-part {"slug":"sidebar-divisions"} /-->
+				<!-- wp:template-part {"slug":"sidebar-quick-links"} /-->
+			</div>
+			<!-- /wp:column -->
+		</div>
+		<!-- /wp:columns -->
+	</div>
+	<!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

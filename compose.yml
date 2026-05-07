@@ -53,6 +53,19 @@ services:
     volumes:
       - ./wp-data:/var/www/html:z
       - ./lrmd-theme:/var/www/html/wp-content/themes/lrmd-theme:z
+    # Wrap the upstream entrypoint as PID 1 to swallow SIGWINCH that
+    # podman-compose forwards from its controlling TTY — apache treats
+    # SIGWINCH as graceful-stop and would log AH00170 / exit while idle.
+    # SIGTERM/SIGINT are still forwarded to apache for clean shutdown.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        trap '' WINCH
+        docker-entrypoint.sh apache2-foreground &
+        pid=$$!
+        trap 'kill -TERM $$pid 2>/dev/null' TERM INT
+        wait $$pid
     healthcheck:
       test: ["CMD", "curl", "-sf", "http://localhost/wp-includes/version.php"]
       interval: 10s
@@ -75,6 +88,7 @@ services:
     volumes:
       - ./wp-data:/var/www/html:z
       - ./lrmd-theme:/var/www/html/wp-content/themes/lrmd-theme:z
+      - ./compose-scripts:/scripts:ro,z
     command:
       - sh
       - -c
@@ -83,8 +97,8 @@ services:
 
         if ! wp core is-installed --allow-root 2>/dev/null; then
           wp core install \
-            --url=http://localhost:8081 \
-            --title='LRMD – Lietuvos radijo mėgėjų draugija' \
+            --url=http://192.168.1.252:8081 \
+            --title='LRMD' \
             --admin_user=admin \
             --admin_password=admin \
             --admin_email=admin@lrmd.local \
@@ -95,12 +109,19 @@ services:
         wp plugin install polylang --activate --allow-root
         wp plugin install gdpr-cookie-compliance --activate --allow-root
 
+        # Polylang free does not register `wp pll`; bootstrap LT + EN via PHP API.
+        wp eval-file /scripts/setup-polylang.php --allow-root
+
         wp option set blogdescription 'Lietuvos radijo mėgėjų draugija' --allow-root
         wp rewrite structure '/%year%/%postname%/' --allow-root
         wp rewrite flush --allow-root
 
         if wp theme is-installed lrmd-theme --allow-root 2>/dev/null; then
           wp theme activate lrmd-theme --allow-root
+
+          # Test data (sample pages, posts, menus). Idempotent — safe to re-run.
+          # Edit compose-scripts/seed-test-data.sh to change seeded content.
+          sh /scripts/seed-test-data.sh
         else
           echo "lrmd-theme not yet available — activate manually after Phase 1."
         fi

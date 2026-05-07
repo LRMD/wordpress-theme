@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kas mes esame? – LRMD</title>
+<style>
+/* ================================================================
+   LRMD Theme – Horizontal Nav, Logo-derived Palette
+   Tokens: blue #1B40A8 | gold #FFB800 | navy #0F2660
+           text #141010 | surface #F5F0E7 | muted #706b6b
+   Template: page.php (static page)
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; color: #141010; background: #d8d2c6; }
+a { color: #1B40A8; text-decoration: none; }
+a:hover { color: #0F2660; text-decoration: underline; }
+
+#site-header { position: sticky; top: 0; z-index: 100; background: #1B40A8; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.header-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; height: 68px; }
+.site-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; margin-right: 28px; }
+.logo-diamond { width: 40px; height: 48px; background: #FFB800; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.logo-inner { width: 32px; height: 38px; background: #1B40A8; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); display: flex; align-items: center; justify-content: center; font-family: Verdana; font-size: 9px; font-weight: bold; color: #FFB800; letter-spacing: -.5px; }
+.logo-label { font-family: Verdana; font-size: 15px; font-weight: bold; color: #fff; line-height: 1.15; }
+.logo-sub { display: block; font-size: 10px; font-weight: normal; color: #90b8e8; }
+.primary-nav { flex: 1; overflow: hidden; }
+.nav-primary { list-style: none; display: flex; }
+.nav-primary li a { display: flex; align-items: center; height: 68px; font-family: Verdana; font-size: 12px; color: #c8dcf8; text-decoration: none; padding: 0 11px; white-space: nowrap; border-bottom: 3px solid transparent; transition: color .12s, border-color .12s, background .12s; }
+.nav-primary li a:hover, .nav-primary li.current a { color: #FFB800; border-bottom-color: #FFB800; background: rgba(0,0,0,.15); text-decoration: none; }
+.header-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; margin-left: 12px; }
+.lang { font-family: Verdana; font-size: 12px; }
+.lang a { color: #90b8e8; }
+.lang a.active { color: #FFB800; font-weight: bold; }
+.lang .sep { color: rgba(255,255,255,.25); margin: 0 3px; }
+
+.page-band { background: #0F2660; padding: 26px 24px; }
+.page-band-inner { max-width: 1100px; margin: 0 auto; }
+.breadcrumb { font-size: 13px; color: #6080a8; font-family: Verdana; margin-bottom: 8px; }
+.breadcrumb a { color: #FFB800; }
+.page-band h1 { font-family: Verdana; font-size: 22px; font-weight: normal; color: #fff; }
+
+#page { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.site-main { padding: 32px 0 48px; }
+.page-layout { display: grid; grid-template-columns: 1fr 260px; gap: 48px; align-items: start; }
+
+/* Page content */
+.page-content p { margin-bottom: 16px; }
+.page-content h2 {
+  font-family: Verdana; font-size: 18px; font-weight: normal;
+  background: linear-gradient(to right, #0F2660 0%, #0F2660 55%, rgba(15,38,96,0) 100%);
+  color: #fff; padding: 9px 24px 9px 20px; margin: 28px -24px 18px;
+}
+.page-content h3 { font-size: 16px; color: #1B40A8; margin: 18px 0 8px; }
+.page-content h4 { font-size: 15px; color: #0F2660; font-weight: normal; margin-bottom: 10px; }
+
+.info-box { background: #F3F3EA; border-left: 4px solid #FFB800; padding: 18px 22px; margin-bottom: 22px; }
+.info-box .info-title { font-size: 12px; font-family: Verdana; color: #1B40A8; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; font-weight: bold; }
+dl { display: grid; grid-template-columns: 180px 1fr; row-gap: 8px; column-gap: 16px; font-size: 14px; }
+dt { font-weight: bold; color: #1B40A8; }
+
+ul.content-list { list-style: none; margin-bottom: 18px; }
+ul.content-list li { padding: 5px 0 5px 18px; font-size: 15px; border-bottom: 1px solid #ede9e0; position: relative; }
+ul.content-list li::before { content: "›"; position: absolute; left: 4px; color: #FFB800; font-weight: bold; font-size: 16px; line-height: 1.4; }
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; }
+table th { background: #1B40A8; color: #fff; font-family: Verdana; font-size: 12px; text-transform: uppercase; padding: .5em .8em; text-align: left; border-bottom: 2px solid #FFB800; }
+table td { padding: .45em .8em; border-bottom: 1px solid #e8e4dc; background: #fff; }
+table tr:nth-child(even) td { background: #F3F3EA; }
+table tr:hover td { background: #edeae2; }
+.callsign { font-family: Verdana; font-weight: bold; color: #1B40A8; }
+
+.contact-box { background: #1B40A8; color: #fff; padding: 20px 22px; }
+.contact-box h4 { font-family: Verdana; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #FFB800; margin-bottom: 12px; }
+.contact-box p { font-size: 14px; color: #c8dcf8; margin-bottom: 8px; line-height: 1.5; }
+.contact-box a { color: #FFB800; }
+
+/* Sidebar */
+.sidebar-widget { background: #f9f8f4; border-top: 3px solid #1B40A8; padding: 16px 18px; margin-bottom: 22px; }
+.sidebar-widget h4 { font-family: Verdana; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #1B40A8; margin-bottom: 12px; font-weight: bold; }
+.widget-links { list-style: none; }
+.widget-links li { border-bottom: 1px solid #e8e4dc; padding: 6px 0; font-size: 14px; }
+.widget-links li:last-child { border-bottom: none; }
+.widget-links li a { color: #1B40A8; }
+.widget-links li a:hover { color: #0F2660; }
+
+.member-cta { background: linear-gradient(135deg, #1B40A8, #0F2660); padding: 22px; text-align: center; }
+.member-cta h4 { font-family: Verdana; font-size: 12px; color: #FFB800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .06em; }
+.member-cta p { color: #c8dcf8; font-size: 14px; margin-bottom: 16px; }
+.member-cta .btn { display: inline-block; background: #FFB800; color: #141010; font-family: Verdana; font-size: 13px; font-weight: bold; padding: 9px 22px; text-decoration: none; }
+.member-cta .btn:hover { background: #e8a600; text-decoration: none; }
+
+#site-footer { background: #0F2660; border-top: 3px solid #1B40A8; }
+.footer-inner { max-width: 1100px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #6080a8; }
+.footer-links { display: flex; gap: 18px; }
+.footer-links a { color: #FFB800; }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <div class="logo-diamond"><div class="logo-inner">LY</div></div>
+      <div class="logo-label">LRMD <span class="logo-sub">Lietuvos radijo mėgėjų draugija</span></div>
+    </a>
+    <nav class="primary-nav" aria-label="Pagrindinis meniu">
+      <ul class="nav-primary">
+        <li><a href="index.html">Naujienos</a></li>
+        <li class="current"><a href="page-about.html">Kas mes esame?</a></li>
+        <li><a href="#">Valdyba</a></li>
+        <li><a href="#">QSL biuras</a></li>
+        <li><a href="#">Archyvas</a></li>
+        <li><a href="#">Sąskrydžiai</a></li>
+        <li><a href="#">Jaunimas</a></li>
+        <li><a href="#">Nuorodos</a></li>
+        <li><a href="#">TB trafikai</a></li>
+        <li><a href="#">LY QTC</a></li>
+        <li><a href="#">Silent Key</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="lang"><a href="#" class="active">LT</a><span class="sep">|</span><a href="#">EN</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="page-band">
+  <div class="page-band-inner">
+    <div class="breadcrumb"><a href="index.html">Pradžia</a> &rsaquo; Kas mes esame?</div>
+    <h1>Kas mes esame?</h1>
+  </div>
+</div>
+
+<div id="page">
+  <main class="site-main">
+    <div class="page-layout">
+
+      <div class="page-content">
+
+        <p><strong>Lietuvos radijo mėgėjų draugija (LRMD)</strong> – savanoriška visuomeninė
+        organizacija, vienijanti Lietuvos radijo mėgėjus nuo 1990 metų. Esame oficialus
+        Lietuvos atstovas Tarptautinėje radijo mėgėjų sąjungoje (IARU – Region 1).</p>
+
+        <p>Mūsų misija – puoselėti radijo mėgėjystę kaip techninį hobį, ugdyti jaunimo
+        domėjimąsi elektronika bei ryšių technologijomis ir palaikyti draugiškus
+        tarptautinius ryšius per eterį.</p>
+
+        <div class="info-box">
+          <div class="info-title">Draugija vienu žvilgsniu</div>
+          <dl>
+            <dt>Įkurta:</dt><dd>1990 m.</dd>
+            <dt>Nariai:</dt><dd>Apie 800 licencijuotų radijo mėgėjų</dd>
+            <dt>Šaukinys:</dt><dd>LY (Lietuva) – ITU paskyrimas</dd>
+            <dt>Tarptautinė:</dt><dd>IARU Region 1 narė</dd>
+            <dt>Reguliatorius:</dt><dd>Ryšių reguliavimo tarnyba (RRT)</dd>
+            <dt>Biuras:</dt><dd>Vilnius, Lietuva</dd>
+          </dl>
+        </div>
+
+        <h2>Mūsų veikla</h2>
+
+        <ul class="content-list">
+          <li>Trumpabangiai ir UKB ryšiai – varžybos ir kasdienė veikla KF/UKB/SHF</li>
+          <li>ARDF – radijo orientavimasis miške (vadinamas „lapės medžiokle")</li>
+          <li>Diplomų programos – LY Trophy, Baltic Way, Vytis ir kiti</li>
+          <li>Kasmetinis LY Sąskrydis – radijo mėgėjų susibūrimas</li>
+          <li>Jaunimo ugdymas per YOTA ir klubų veiklą visoje Lietuvoje</li>
+          <li>QSL biuro paslaugos – popierinius QSL korteles valdome nariams</li>
+          <li>LY QTC – skaitmeninis žurnalas, leidžiamas nuo 1992 m.</li>
+        </ul>
+
+        <h2>Valdyba (2026–2028)</h2>
+
+        <table>
+          <thead>
+            <tr><th>Pareigos</th><th>Vardas, pavardė</th><th>Šaukinys</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pirmininkas</td><td>Jonas Petrauskas</td><td><span class="callsign">LY2PAD</span></td></tr>
+            <tr><td>Vicepirmininkas</td><td>Algis Rimkus</td><td><span class="callsign">LY1R</span></td></tr>
+            <tr><td>Sekretorė</td><td>Rasa Petraitienė</td><td><span class="callsign">LY3AB</span></td></tr>
+            <tr><td>Iždininkas</td><td>Kęstutis Navickas</td><td><span class="callsign">LY2NK</span></td></tr>
+            <tr><td>ARDF koordinatorius</td><td>Mindaugas Stankus</td><td><span class="callsign">LY5R</span></td></tr>
+          </tbody>
+        </table>
+
+        <h2>Kaip tapti nariu?</h2>
+
+        <p>Radijo mėgėju gali tapti kiekvienas, išlaikęs Ryšių reguliavimo tarnybos egzaminą
+        ir gavęs licenciją. LRMD teikia informacinę pagalbą besirengantiems egzaminui
+        bei supažindina su aktyviais klubais artimiausioje vietovėje.</p>
+
+        <p><strong>Narystės mokestis:</strong> 20 €/metai. Jaunimui iki 18 m. – nemokama.</p>
+
+        <h3>Kontaktai</h3>
+        <div class="contact-box">
+          <h4>Susisiekite su mumis</h4>
+          <p>El. paštas: <a href="mailto:info@lrmd.lt">info@lrmd.lt</a></p>
+          <p>Adresas: Naugarduko g. 10, LT-03225 Vilnius</p>
+          <p>Telefonas: +370 5 210 xxxx</p>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="member-cta">
+          <h4>Prisijunk prie LRMD</h4>
+          <p>Tapk Lietuvos radijo mėgėjų bendruomenės dalimi.</p>
+          <a href="#" class="btn">Tapti nariu</a>
+        </div>
+
+        <div class="sidebar-widget" style="margin-top:22px">
+          <h4>Greitos nuorodos</h4>
+          <ul class="widget-links">
+            <li><a href="#">QSL biuras</a></li>
+            <li><a href="#">Narystės mokėjimai</a></li>
+            <li><a href="#">LY QTC žurnalas</a></li>
+            <li><a href="archive-ardf.html">ARDF varžybos</a></li>
+            <li><a href="#">Diplomų programa</a></li>
+            <li><a href="#">Valdybos protokolai</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-widget">
+          <h4>Kontaktai</h4>
+          <ul class="widget-links">
+            <li><a href="#">Sekretorius</a></li>
+            <li><a href="#">Iždininkas</a></li>
+            <li><a href="#">QSL biuro vadovas</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+</div>
+
+<footer id="site-footer">
+  <div class="footer-inner">
+    <span>&copy; 2026 Lietuvos radijo mėgėjų draugija &nbsp;|&nbsp; Įm. kodas 193512775</span>
+    <div class="footer-links">
+      <a href="#">el. paštas</a>
+      <a href="#">Privatumo politika</a>
+      <a href="#">Slapukai</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARDF – Radijo orientavimasis – LRMD</title>
+<style>
+/* ================================================================
+   LRMD Theme – Horizontal Nav, Logo-derived Palette
+   Tokens: blue #1B40A8 | gold #FFB800 | navy #0F2660
+           text #141010 | surface #F5F0E7 | muted #706b6b
+   Template: page-section.php (section page with secondary nav strip)
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; color: #141010; background: #d8d2c6; }
+a { color: #1B40A8; text-decoration: none; }
+a:hover { color: #0F2660; text-decoration: underline; }
+
+/* ===== PRIMARY HEADER ===== */
+#site-header { position: sticky; top: 0; z-index: 100; background: #1B40A8; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.header-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; height: 68px; }
+.site-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; margin-right: 28px; }
+.logo-diamond { width: 40px; height: 48px; background: #FFB800; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.logo-inner { width: 32px; height: 38px; background: #1B40A8; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); display: flex; align-items: center; justify-content: center; font-family: Verdana; font-size: 9px; font-weight: bold; color: #FFB800; letter-spacing: -.5px; }
+.logo-label { font-family: Verdana; font-size: 15px; font-weight: bold; color: #fff; line-height: 1.15; }
+.logo-sub { display: block; font-size: 10px; font-weight: normal; color: #90b8e8; }
+.primary-nav { flex: 1; overflow: hidden; }
+.nav-primary { list-style: none; display: flex; }
+.nav-primary li a { display: flex; align-items: center; height: 68px; font-family: Verdana; font-size: 12px; color: #c8dcf8; text-decoration: none; padding: 0 11px; white-space: nowrap; border-bottom: 3px solid transparent; transition: color .12s, border-color .12s, background .12s; }
+.nav-primary li a:hover, .nav-primary li.current a { color: #FFB800; border-bottom-color: #FFB800; background: rgba(0,0,0,.15); text-decoration: none; }
+.header-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; margin-left: 12px; }
+.lang { font-family: Verdana; font-size: 12px; }
+.lang a { color: #90b8e8; }
+.lang a.active { color: #FFB800; font-weight: bold; }
+.lang .sep { color: rgba(255,255,255,.25); margin: 0 3px; }
+
+/* ===== SECTION NAV STRIP (second menu) ===== */
+#section-nav {
+  position: sticky; top: 68px; z-index: 90;
+  background: #0F2660;
+  border-bottom: 2px solid rgba(255,184,0,.45);
+}
+.section-nav-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: stretch;
+}
+.section-nav-title {
+  font-family: Verdana; font-size: 10px; text-transform: uppercase;
+  letter-spacing: .1em; color: #507090;
+  padding: 0 16px 0 0; margin-right: 8px;
+  border-right: 1px solid rgba(255,255,255,.1);
+  display: flex; align-items: center; flex-shrink: 0;
+}
+.nav-section { list-style: none; display: flex; }
+.nav-section li a {
+  display: flex; align-items: center;
+  font-family: Verdana; font-size: 13px; color: #8aaad0;
+  text-decoration: none; padding: 10px 14px; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color .12s, background .12s, border-color .12s;
+}
+.nav-section li a:hover,
+.nav-section li.current a {
+  color: #FFB800; background: rgba(0,0,0,.2);
+  border-bottom-color: #FFB800; text-decoration: none;
+}
+
+/* ===== PAGE BAND ===== */
+.page-band { background: #0F2660; padding: 24px 24px; }
+.page-band-inner { max-width: 1100px; margin: 0 auto; }
+.breadcrumb { font-size: 13px; color: #6080a8; font-family: Verdana; margin-bottom: 8px; }
+.breadcrumb a { color: #FFB800; }
+.page-band h1 { font-family: Verdana; font-size: 22px; font-weight: normal; color: #fff; }
+
+/* ===== MAIN ===== */
+#page { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.site-main { padding: 32px 0 48px; }
+
+.section-intro {
+  background: #F3F3EA; border-left: 4px solid #FFB800;
+  padding: 16px 20px; margin-bottom: 28px;
+  font-size: 15px; line-height: 1.6; max-width: 800px;
+}
+
+.section-label {
+  font-family: Verdana; font-size: 11px; text-transform: uppercase;
+  letter-spacing: .1em; color: #1B40A8;
+  border-bottom: 2px solid #1B40A8;
+  padding-bottom: 6px; margin-bottom: 18px;
+}
+
+/* Sub-section cards */
+.subsection-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 32px; }
+.subsection-card { background: #fff; border-top: 3px solid #1B40A8; padding: 16px 18px; }
+.subsection-card h3 { font-family: Verdana; font-size: 14px; margin-bottom: 6px; color: #141010; }
+.subsection-card h3 a { color: #1B40A8; text-decoration: none; }
+.subsection-card h3 a:hover { color: #0F2660; }
+.subsection-card p { font-size: 13px; color: #706b6b; margin: 0; line-height: 1.4; }
+
+/* Year tabs */
+.year-tabs { display: flex; gap: 0; margin-bottom: 20px; border: 1px solid #c8d8ec; width: fit-content; }
+.year-tabs a { display: block; font-family: Verdana; font-size: 13px; padding: 7px 14px; color: #1B40A8; border-right: 1px solid #c8d8ec; background: #fff; text-decoration: none; }
+.year-tabs a:last-child { border-right: none; }
+.year-tabs a:hover { background: #eef2f8; }
+.year-tabs a.active { background: #1B40A8; color: #FFB800; }
+
+h3.results-head { font-size: 15px; color: #1B40A8; margin-bottom: 10px; }
+
+/* Results table */
+table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 14px; max-width: 860px; }
+table th { background: #1B40A8; color: #fff; font-family: Verdana; font-size: 12px; text-transform: uppercase; padding: .5em .8em; text-align: left; border-bottom: 2px solid #FFB800; }
+table td { padding: .45em .8em; border-bottom: 1px solid #e8e4dc; background: #fff; }
+table tr:nth-child(even) td { background: #F3F3EA; }
+table tr:hover td { background: #edeae2; }
+td.pos { text-align: center; width: 40px; font-weight: bold; }
+.pos-gold { color: #b8860b; }
+.pos-silver { color: #777; }
+.pos-bronze { color: #8b4513; }
+.callsign { font-family: Verdana; font-weight: bold; color: #1B40A8; }
+
+#site-footer { background: #0F2660; border-top: 3px solid #1B40A8; }
+.footer-inner { max-width: 1100px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #6080a8; }
+.footer-links { display: flex; gap: 18px; }
+.footer-links a { color: #FFB800; }
+</style>
+</head>
+<body>
+
+<!-- PRIMARY HEADER – always visible -->
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <div class="logo-diamond"><div class="logo-inner">LY</div></div>
+      <div class="logo-label">LRMD <span class="logo-sub">Lietuvos radijo mėgėjų draugija</span></div>
+    </a>
+    <nav class="primary-nav" aria-label="Pagrindinis meniu">
+      <ul class="nav-primary">
+        <li><a href="index.html">Naujienos</a></li>
+        <li><a href="page-about.html">Kas mes esame?</a></li>
+        <li><a href="#">Valdyba</a></li>
+        <li><a href="#">QSL biuras</a></li>
+        <li><a href="#">Archyvas</a></li>
+        <li><a href="#">Sąskrydžiai</a></li>
+        <li><a href="#">Jaunimas</a></li>
+        <li><a href="#">Nuorodos</a></li>
+        <li><a href="#">TB trafikai</a></li>
+        <li><a href="#">LY QTC</a></li>
+        <li><a href="#">Silent Key</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="lang"><a href="#" class="active">LT</a><span class="sep">|</span><a href="#">EN</a></div>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION NAV STRIP – second menu, sticky below header, ARDF section only -->
+<nav id="section-nav" aria-label="ARDF skyrelio meniu">
+  <div class="section-nav-inner">
+    <div class="section-nav-title">ARDF</div>
+    <ul class="nav-section">
+      <li class="current"><a href="archive-ardf.html">Apie ARDF</a></li>
+      <li><a href="#">Varžybos</a></li>
+      <li><a href="#">Treniruotės</a></li>
+      <li><a href="#">Įranga</a></li>
+      <li><a href="#">Klubai</a></li>
+      <li><a href="#">ARDF pasaulyje</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page-band">
+  <div class="page-band-inner">
+    <div class="breadcrumb"><a href="index.html">Pradžia</a> &rsaquo; ARDF</div>
+    <h1>ARDF – Radijo orientavimasis</h1>
+  </div>
+</div>
+
+<div id="page">
+  <main class="site-main">
+
+    <div class="section-intro">
+      <strong>ARDF</strong> (Amateur Radio Direction Finding) – radijo orientavimasis, liaudyje
+      vadinamas „lapės medžiokle". Dalyviai su neštuvine imtuvo įranga miške ieško paslėptų
+      siųstuvų – „lapių". Tai derina fizinius sugebėjimus su techninėmis žiniomis ir
+      strateginiu mąstymu. Varžybos vykdomos 80 m ir 2 m dažnių juostose pagal IARU taisykles.
+    </div>
+
+    <p class="section-label">Skyreliai</p>
+
+    <div class="subsection-grid">
+      <div class="subsection-card">
+        <h3><a href="#">Varžybos</a></h3>
+        <p>LY čempionato ir tarpklubinių varžybų rezultatai nuo 2019 m.</p>
+      </div>
+      <div class="subsection-card">
+        <h3><a href="#">Treniruotės</a></h3>
+        <p>Reguliarių ARDF treniruočių tvarkaraštis ir ataskaitos.</p>
+      </div>
+      <div class="subsection-card">
+        <h3><a href="#">Įranga</a></h3>
+        <p>Siųstuvų ir imtuvų apžvalgos, schemos, praktiniai patarimai.</p>
+      </div>
+      <div class="subsection-card">
+        <h3><a href="#">Klubai</a></h3>
+        <p>Lietuvos ARDF klubų kontaktai ir veiklos aprašymai.</p>
+      </div>
+      <div class="subsection-card">
+        <h3><a href="#">ARDF pasaulyje</a></h3>
+        <p>IARU čempionatai, pasaulio taurė ir tarptautiniai renginiai.</p>
+      </div>
+      <div class="subsection-card">
+        <h3><a href="#">Archyvas</a></h3>
+        <p>Senesni rezultatai ir straipsniai apie ARDF Lietuvoje.</p>
+      </div>
+    </div>
+
+    <p class="section-label">LY ARDF čempionatas – varžybų rezultatai</p>
+
+    <div class="year-tabs">
+      <a href="#" class="active">2025</a>
+      <a href="#">2024</a>
+      <a href="#">2023</a>
+      <a href="#">2022</a>
+      <a href="#">2021</a>
+      <a href="#">2020</a>
+      <a href="#">2019</a>
+    </div>
+
+    <h3 class="results-head">Vyrai M19+ (80 m diapazonas)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:40px;text-align:center">#</th>
+          <th>Šaukinys</th><th>Vardas, pavardė</th><th>Klubas</th><th>Laikas</th><th>Lapės</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="pos"><span class="pos-gold">1</span></td>
+          <td><span class="callsign">LY5R</span></td>
+          <td>Mindaugas Stankus</td><td>Vilniaus RK</td><td>52:14</td><td>5/5</td>
+        </tr>
+        <tr>
+          <td class="pos"><span class="pos-silver">2</span></td>
+          <td><span class="callsign">LY3QJ</span></td>
+          <td>Rolandas Kvietkus</td><td>Kauno RK</td><td>54:37</td><td>5/5</td>
+        </tr>
+        <tr>
+          <td class="pos"><span class="pos-bronze">3</span></td>
+          <td><span class="callsign">LY2BJ</span></td>
+          <td>Tomas Bernatavičius</td><td>Šiaulių RK</td><td>57:02</td><td>5/5</td>
+        </tr>
+        <tr>
+          <td class="pos">4</td>
+          <td><span class="callsign">LY1DX</span></td>
+          <td>Saulius Dargis</td><td>Klaipėdos RK</td><td>59:48</td><td>5/5</td>
+        </tr>
+        <tr>
+          <td class="pos">5</td>
+          <td><span class="callsign">LY4XY</span></td>
+          <td>Gintaras Paulauskas</td><td>Panevėžio RK</td><td>1:03:15</td><td>4/5</td>
+        </tr>
+        <tr>
+          <td class="pos">6</td>
+          <td><span class="callsign">LY6M</span></td>
+          <td>Vytautas Mačiulis</td><td>Alytaus RK</td><td>1:07:44</td><td>4/5</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="results-head">Moterys W19+ (80 m diapazonas)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:40px;text-align:center">#</th>
+          <th>Šaukinys</th><th>Vardas, pavardė</th><th>Klubas</th><th>Laikas</th><th>Lapės</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="pos"><span class="pos-gold">1</span></td>
+          <td><span class="callsign">LY3AB</span></td>
+          <td>Rasa Petraitienė</td><td>Vilniaus RK</td><td>58:22</td><td>5/5</td>
+        </tr>
+        <tr>
+          <td class="pos"><span class="pos-silver">2</span></td>
+          <td><span class="callsign">LY2VN</span></td>
+          <td>Viktorija Navickaitė</td><td>Kauno RK</td><td>1:02:18</td><td>5/5</td>
+        </tr>
+        <tr>
+          <td class="pos"><span class="pos-bronze">3</span></td>
+          <td><span class="callsign">LY4GD</span></td>
+          <td>Giedrė Daubarienė</td><td>Klaipėdos RK</td><td>1:09:05</td><td>4/5</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:14px;color:#706b6b">
+      <a href="#">Visos kategorijų lentelės (M60, W60, Jaunimas) &rarr;</a>
+    </p>
+
+  </main>
+</div>
+
+<footer id="site-footer">
+  <div class="footer-inner">
+    <span>&copy; 2026 Lietuvos radijo mėgėjų draugija &nbsp;|&nbsp; Įm. kodas 193512775</span>
+    <div class="footer-links">
+      <a href="#">el. paštas</a>
+      <a href="#">Privatumo politika</a>
+      <a href="#">Slapukai</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

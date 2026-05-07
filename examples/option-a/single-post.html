@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LRMD apdovanojimas 2026 – LRMD</title>
+<style>
+/* ================================================================
+   LRMD Theme – Horizontal Nav, Logo-derived Palette
+   Tokens: blue #1B40A8 | gold #FFB800 | navy #0F2660
+           text #141010 | surface #F5F0E7 | muted #706b6b
+   Template: single.php
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; color: #141010; background: #d8d2c6; }
+a { color: #1B40A8; text-decoration: none; }
+a:hover { color: #0F2660; text-decoration: underline; }
+
+#site-header { position: sticky; top: 0; z-index: 100; background: #1B40A8; box-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.header-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; height: 68px; }
+.site-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; margin-right: 28px; }
+.logo-diamond { width: 40px; height: 48px; background: #FFB800; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.logo-inner { width: 32px; height: 38px; background: #1B40A8; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); display: flex; align-items: center; justify-content: center; font-family: Verdana; font-size: 9px; font-weight: bold; color: #FFB800; letter-spacing: -.5px; }
+.logo-label { font-family: Verdana; font-size: 15px; font-weight: bold; color: #fff; line-height: 1.15; }
+.logo-sub { display: block; font-size: 10px; font-weight: normal; color: #90b8e8; }
+.primary-nav { flex: 1; overflow: hidden; }
+.nav-primary { list-style: none; display: flex; }
+.nav-primary li a { display: flex; align-items: center; height: 68px; font-family: Verdana; font-size: 12px; color: #c8dcf8; text-decoration: none; padding: 0 11px; white-space: nowrap; border-bottom: 3px solid transparent; transition: color .12s, border-color .12s, background .12s; }
+.nav-primary li a:hover, .nav-primary li.current a { color: #FFB800; border-bottom-color: #FFB800; background: rgba(0,0,0,.15); text-decoration: none; }
+.header-actions { display: flex; align-items: center; gap: 14px; flex-shrink: 0; margin-left: 12px; }
+.lang { font-family: Verdana; font-size: 12px; }
+.lang a { color: #90b8e8; }
+.lang a.active { color: #FFB800; font-weight: bold; }
+.lang .sep { color: rgba(255,255,255,.25); margin: 0 3px; }
+
+/* Page header band */
+.page-band { background: #0F2660; padding: 26px 24px; }
+.page-band-inner { max-width: 1100px; margin: 0 auto; }
+.breadcrumb { font-size: 13px; color: #6080a8; font-family: Verdana; margin-bottom: 8px; }
+.breadcrumb a { color: #FFB800; }
+.page-band h1 { font-family: Verdana; font-size: 22px; font-weight: normal; color: #fff; line-height: 1.3; }
+
+/* Layout */
+#page { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.site-main { padding: 32px 0 48px; }
+.post-layout { display: grid; grid-template-columns: 1fr 280px; gap: 40px; align-items: start; }
+
+/* Post */
+.post-meta { display: flex; gap: 18px; font-size: 13px; color: #706b6b; font-family: Verdana; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid #ddd; flex-wrap: wrap; }
+.post-meta a { color: #1B40A8; }
+.post-content p { margin-bottom: 16px; }
+.post-content h2 { font-family: Verdana; font-size: 18px; font-weight: normal; background: linear-gradient(to right, #0F2660 0%, #0F2660 55%, rgba(15,38,96,0) 100%); color: #fff; padding: 9px 24px 9px 20px; margin: 28px -24px 18px; }
+.post-content h3 { font-size: 16px; color: #1B40A8; margin: 18px 0 8px; }
+.post-content h4 { font-size: 15px; color: #0F2660; font-weight: normal; margin-bottom: 10px; }
+
+blockquote { border-left: 4px solid #FFB800; padding: 12px 18px; margin: 16px 0 20px; color: #706b6b; font-style: italic; line-height: 1.6; background: #f9f8f4; }
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 14px; }
+table th { background: #1B40A8; color: #fff; font-family: Verdana; font-size: 12px; text-transform: uppercase; padding: .5em .8em; text-align: left; border-bottom: 2px solid #FFB800; }
+table td { padding: .45em .8em; border-bottom: 1px solid #e8e4dc; background: #fff; }
+table tr:nth-child(even) td { background: #F3F3EA; }
+table tr:hover td { background: #edeae2; }
+.callsign { font-family: Verdana; font-weight: bold; color: #1B40A8; }
+
+.post-nav { display: flex; justify-content: space-between; padding: 18px 0; border-top: 1px solid #ddd; margin-top: 24px; font-size: 14px; gap: 20px; }
+.post-nav a { color: #1B40A8; }
+.post-nav a:hover { color: #0F2660; }
+.post-nav .next { text-align: right; }
+
+/* Sidebar */
+.sidebar-widget { background: #f9f8f4; border-top: 3px solid #1B40A8; padding: 16px 18px; margin-bottom: 22px; }
+.sidebar-widget h4 { font-family: Verdana; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #1B40A8; margin-bottom: 12px; font-weight: bold; }
+.widget-links { list-style: none; }
+.widget-links li { border-bottom: 1px solid #e8e4dc; padding: 6px 0; font-size: 14px; }
+.widget-links li:last-child { border-bottom: none; }
+.widget-links li a { color: #1B40A8; }
+.widget-links li a:hover { color: #0F2660; }
+.widget-date { color: #999; font-size: 12px; display: block; margin-bottom: 1px; font-family: Verdana; }
+
+#site-footer { background: #0F2660; border-top: 3px solid #1B40A8; }
+.footer-inner { max-width: 1100px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #6080a8; }
+.footer-links { display: flex; gap: 18px; }
+.footer-links a { color: #FFB800; }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <div class="logo-diamond"><div class="logo-inner">LY</div></div>
+      <div class="logo-label">LRMD <span class="logo-sub">Lietuvos radijo mėgėjų draugija</span></div>
+    </a>
+    <nav class="primary-nav" aria-label="Pagrindinis meniu">
+      <ul class="nav-primary">
+        <li class="current"><a href="index.html">Naujienos</a></li>
+        <li><a href="page-about.html">Kas mes esame?</a></li>
+        <li><a href="#">Valdyba</a></li>
+        <li><a href="#">QSL biuras</a></li>
+        <li><a href="#">Archyvas</a></li>
+        <li><a href="#">Sąskrydžiai</a></li>
+        <li><a href="#">Jaunimas</a></li>
+        <li><a href="#">Nuorodos</a></li>
+        <li><a href="#">TB trafikai</a></li>
+        <li><a href="#">LY QTC</a></li>
+        <li><a href="#">Silent Key</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="lang"><a href="#" class="active">LT</a><span class="sep">|</span><a href="#">EN</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="page-band">
+  <div class="page-band-inner">
+    <div class="breadcrumb"><a href="index.html">Naujienos</a> &rsaquo; LRMD apdovanojimas 2026</div>
+    <h1>LRMD apdovanojimas 2026 – laureatai paskelbti</h1>
+  </div>
+</div>
+
+<div id="page">
+  <main class="site-main">
+    <div class="post-layout">
+
+      <article>
+        <div class="post-meta">
+          <span>&#128197; 2026 m. balandžio 10 d.</span>
+          <span>&#9998; <a href="#">LY2PAD</a></span>
+          <span>&#128194; <a href="#">Naujienos</a></span>
+        </div>
+
+        <div class="post-content">
+          <p>Lietuvos radijo mėgėjų draugija su didžiuliu džiaugsmu skelbia 2026 metų
+          apdovanojimų laureatus. Tradicinis LRMD apdovanojimas kasmet skiriamas nariams,
+          kurie išskirtinai prisidėjo prie organizacijos veiklos, skleidė radijo mėgėjystę
+          tarp jaunimo ar pasiekė puikių rezultatų tarptautiniuose kontesuose.</p>
+
+          <blockquote>
+            „Radijo mėgėjystė – tai ne tik hobis. Tai pasaulinis ryšys, techninis
+            meistriškumas ir draugija, peržengiantis bet kokias sienas."
+            <br>— LY2PAD, LRMD pirmininkas
+          </blockquote>
+
+          <h2>2026 m. laureatai</h2>
+
+          <table>
+            <thead>
+              <tr><th>Šaukinys</th><th>Vardas</th><th>Apdovanojimas</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="callsign">LY1R</span></td><td>Algirdas Kazlauskas</td><td>Garbės narys – 40 metų stažas</td></tr>
+              <tr><td><span class="callsign">LY3AB</span></td><td>Rasa Petraitienė</td><td>Indėlis į jaunimo veiklą – YOTA koordinatorė</td></tr>
+              <tr><td><span class="callsign">LY5R</span></td><td>Mindaugas Stankus</td><td>Geriausias ARDF rezultatas 2025 m.</td></tr>
+              <tr><td><span class="callsign">LY2NK</span></td><td>Kęstutis Navickas</td><td>Techninė pagalba – kartotuvų tinklas</td></tr>
+              <tr><td><span class="callsign">LY4A</span></td><td>Stasys Jonaitis</td><td>LY QTC redaktorius – 15 m. veiklos</td></tr>
+              <tr><td><span class="callsign">LY7Z</span></td><td>Vilius Žukauskas</td><td>Tarptautiniai ryšiai – IARU komitetas</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Apdovanojimų ceremonija</h2>
+
+          <p>Apdovanojimų ceremonija vyks <strong>2026 m. rugpjūčio 8 d.</strong> LY Sąskrydžio
+          metu Birštone. Visi laureatai bus pakviesti asmeniškai. Svečiai ir draugijos nariai
+          taip pat kviečiami dalyvauti iškilmingoje ceremonijoje vakaro metu.</p>
+
+          <h3>Registracija</h3>
+          <p>Norintys dalyvauti prašomi registruotis kartu su sąskrydžio registracija.
+          Patalpų skaičius ribotas – registruokitės iš anksto.</p>
+        </div>
+
+        <nav class="post-nav">
+          <a href="#">&larr; YOTA stovykla 2026 – Lietuva kviečia jaunimą</a>
+          <a href="#" class="next">LY Sąskrydis 2026 – programa paskelbta &rarr;</a>
+        </nav>
+      </article>
+
+      <aside>
+        <div class="sidebar-widget">
+          <h4>Naujausios žinios</h4>
+          <ul class="widget-links">
+            <li><span class="widget-date">2026-04-18</span><a href="#">Pasaulinė radijo mėgėjų diena</a></li>
+            <li><span class="widget-date">2026-03-20</span><a href="#">YOTA stovykla 2026</a></li>
+            <li><span class="widget-date">2026-02-28</span><a href="#">Nauja LRMD valdyba</a></li>
+            <li><span class="widget-date">2026-02-14</span><a href="#">LY QTC vasario numeris</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-widget">
+          <h4>Naudingi skyreliai</h4>
+          <ul class="widget-links">
+            <li><a href="#">QSL biuras</a></li>
+            <li><a href="#">Mokejimai / Narystė</a></li>
+            <li><a href="#">LY QTC žurnalas</a></li>
+            <li><a href="archive-ardf.html">ARDF varžybos</a></li>
+            <li><a href="#">TB trafikai</a></li>
+            <li><a href="#">Diplomų programa</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+</div>
+
+<footer id="site-footer">
+  <div class="footer-inner">
+    <span>&copy; 2026 Lietuvos radijo mėgėjų draugija &nbsp;|&nbsp; Įm. kodas 193512775</span>
+    <div class="footer-links">
+      <a href="#">el. paštas</a>
+      <a href="#">Privatumo politika</a>
+      <a href="#">Slapukai</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

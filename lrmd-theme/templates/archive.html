@@ -1,0 +1,57 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"default"}} -->
+<main class="wp-block-group">
+
+	<!-- Archive title band -->
+	<!-- wp:group {"className":"lrmd-title-band","backgroundColor":"navy","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group lrmd-title-band has-navy-background-color has-background">
+		<!-- wp:shortcode -->
+		[lrmd_breadcrumb]
+		<!-- /wp:shortcode -->
+		<!-- wp:query-title {"type":"archive","level":1,"textColor":"gold","style":{"typography":{"fontWeight":"400"}}} /-->
+		<!-- wp:term-description {"textColor":"pale-blue","style":{"typography":{"fontSize":"14px"},"spacing":{"margin":{"top":"0.5rem"}}}} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- Archive list -->
+	<!-- wp:group {"className":"lrmd-content-body","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group lrmd-content-body">
+
+		<!-- wp:query {"queryId":3,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true},"layout":{"type":"default"}} -->
+		<div class="wp-block-query">
+
+			<!-- wp:post-template {"layout":{"type":"default"}} -->
+				<!-- wp:group {"className":"lrmd-list-item","layout":{"type":"constrained"}} -->
+				<div class="wp-block-group lrmd-list-item">
+					<!-- wp:post-date {"textColor":"muted","style":{"typography":{"fontSize":"13px"}}} /-->
+					<!-- wp:post-title {"isLink":true,"level":2,"style":{"typography":{"fontWeight":"400"},"spacing":{"margin":{"top":"0.25rem","bottom":"0.5rem"}}}} /-->
+					<!-- wp:post-excerpt {"moreText":"Skaityti daugiau →","excerptLength":30} /-->
+				</div>
+				<!-- /wp:group -->
+			<!-- /wp:post-template -->
+
+			<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"2rem"}}}} -->
+			<div class="wp-block-query-pagination">
+				<!-- wp:query-pagination-previous /-->
+				<!-- wp:query-pagination-numbers /-->
+				<!-- wp:query-pagination-next /-->
+			</div>
+			<!-- /wp:query-pagination -->
+
+			<!-- wp:query-no-results -->
+				<!-- wp:paragraph -->
+				<p>Įrašų nerasta.</p>
+				<!-- /wp:paragraph -->
+			<!-- /wp:query-no-results -->
+
+		</div>
+		<!-- /wp:query -->
+
+	</div>
+	<!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
