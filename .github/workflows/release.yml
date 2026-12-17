@@ -1,46 +1,73 @@
-name: Package theme on release
+name: Release theme on push to master
+
+# Every push to master releases the theme version found in style.css, as tag v<version> with the
+# theme zip attached. A push that does not raise the version (README, screenshots, a fix that is
+# not released yet) is skipped: raise the version to release.
 
 on:
-  release:
-    types: [created]
+  push:
+    branches: [master]
+  workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
-  package:
+  release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # The release tag (e.g. v1.3.8) must match the theme version in style.css (shown in wp-admin)
-      # and LRMD2027_VERSION in functions.php (stylesheet cache busting). A wrong tag gets no zip.
-      - name: Check version
-        env:
-          TAG: ${{ github.event.release.tag_name }}
+      # style.css Version (shown in wp-admin) and LRMD2027_VERSION in functions.php (stylesheet
+      # cache busting) must be the same version.
+      - name: Read version
+        id: version
         run: |
-          tag="${TAG#v}"
           header=$(grep -oP '^Version:\s*\K\S+' style.css)
           code=$(grep -oP "define\(\s*'LRMD2027_VERSION',\s*'\K[^']+" functions.php)
-          echo "tag=$tag style.css=$header functions.php=$code"
-          if [ "$tag" != "$header" ] || [ "$tag" != "$code" ]; then
-            echo "::error::Release tag '$TAG' does not match style.css Version '$header' and LRMD2027_VERSION '$code'. Set both to the same version, then create the release as v<version>."
+          echo "style.css=$header functions.php=$code"
+          if [ -z "$header" ] || [ "$header" != "$code" ]; then
+            echo "::error::style.css Version '$header' and LRMD2027_VERSION '$code' differ. Set both to the same version."
             exit 1
+          fi
+          echo "tag=v$header" >> "$GITHUB_OUTPUT"
+
+      - name: Skip if already released
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "::notice::$TAG already exists. Raise the version in style.css and functions.php to make a new release."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
       # The repository root is the theme. WordPress names the installed theme after the zip's top
       # folder, and menus and Customizer settings are stored under that name, so it must be "A".
       - name: Create theme zip
+        if: steps.check.outputs.skip == 'false'
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
           mkdir -p build/A
           rsync -a --exclude='.git*' --exclude='build/' --exclude='src/' --exclude='screenshots/' --exclude='README.md' ./ build/A/
           (cd build && zip -qr "../lrmd-theme-${TAG}.zip" A)
           unzip -l "lrmd-theme-${TAG}.zip" | tail -1
 
-      - name: Upload zip to release
+      - name: Create release
+        if: steps.check.outputs.skip == 'false'
         uses: softprops/action-gh-release@v2
         with:
-          files: lrmd-theme-${{ github.event.release.tag_name }}.zip
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          files: lrmd-theme-${{ steps.version.outputs.tag }}.zip
