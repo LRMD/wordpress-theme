@@ -14,6 +14,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The release tag (e.g. v1.3.8) must match the theme version in style.css (shown in wp-admin)
+      # and LRMD2027_VERSION in functions.php (stylesheet cache busting). A wrong tag gets no zip.
+      - name: Check version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          tag="${TAG#v}"
+          header=$(grep -oP '^Version:\s*\K\S+' style.css)
+          code=$(grep -oP "define\(\s*'LRMD2027_VERSION',\s*'\K[^']+" functions.php)
+          echo "tag=$tag style.css=$header functions.php=$code"
+          if [ "$tag" != "$header" ] || [ "$tag" != "$code" ]; then
+            echo "::error::Release tag '$TAG' does not match style.css Version '$header' and LRMD2027_VERSION '$code'. Set both to the same version, then create the release as v<version>."
+            exit 1
+          fi
+
       # The repository root is the theme. WordPress names the installed theme after the zip's top
       # folder, and menus and Customizer settings are stored under that name, so it must be "A".
       - name: Create theme zip

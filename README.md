@@ -2,9 +2,9 @@
 
 WordPress block theme for https://lrmd.lt.
 
-| Home | Inner page |
-|---|---|
-| ![Home page](screenshots/home-desktop.png) | ![Board page](screenshots/page-desktop.png) |
+![Home page](screenshots/home-desktop.png)
+
+![Inner page with the board menu](screenshots/page-desktop.png)
 
 **Requirements:** WordPress 6.6+, PHP 8.2+, Polylang (LT default, EN under `/en/`).
 
