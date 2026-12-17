@@ -1,0 +1,57 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"lrmd-site-head"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"turinys","className":"lrmd-main","layout":{"type":"default"}} -->
+<main id="turinys" class="wp-block-group lrmd-main">
+<!-- wp:group {"className":"lrmd-sheet lrmd-pad-wrap","layout":{"type":"default"}} -->
+<div class="wp-block-group lrmd-sheet lrmd-pad-wrap">
+
+<!-- wp:shortcode -->
+[lrmd_home_hero]
+<!-- /wp:shortcode -->
+
+<!-- wp:shortcode -->
+[lrmd_home_doors]
+<!-- /wp:shortcode -->
+
+<!-- wp:group {"className":"lrmd-two","layout":{"type":"default"}} -->
+<div class="wp-block-group lrmd-two">
+<!-- wp:group {"tagName":"section","className":"lrmd-newsbox","layout":{"type":"default"}} -->
+<section class="wp-block-group lrmd-newsbox">
+<!-- wp:shortcode -->
+[lrmd_home_news_title]
+<!-- /wp:shortcode -->
+<!-- wp:query {"queryId":11,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":false,"sticky":""}} -->
+<div class="wp-block-query">
+<!-- wp:post-template {"className":"lrmd-news"} -->
+<!-- wp:post-featured-image {"isLink":true,"sizeSlug":"medium","className":"lrmd-news-thumb"} /-->
+<!-- wp:post-date {"format":"Y-m-d","className":"lrmd-news-date"} /-->
+<!-- wp:post-title {"level":3,"isLink":true,"className":"lrmd-news-title"} /-->
+<!-- wp:post-excerpt {"excerptLength":24,"className":"lrmd-news-excerpt"} /-->
+<!-- /wp:post-template -->
+<!-- wp:query-no-results -->
+<!-- wp:paragraph --><p>Naujienų dar nėra.</p><!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+</div>
+<!-- /wp:query -->
+<!-- wp:paragraph {"className":"lrmd-more"} -->
+<p class="lrmd-more">[lrmd_news_archive]</p>
+<!-- /wp:paragraph -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"aside","className":"lrmd-aside","layout":{"type":"default"}} -->
+<aside class="wp-block-group lrmd-aside">
+<!-- wp:shortcode -->
+[lrmd_home_side]
+<!-- /wp:shortcode -->
+</aside>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+</div>
+<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"lrmd-site-foot"} /-->

@@ -1,0 +1,31 @@
+name: Package theme on release
+
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The repository root is the theme. WordPress names the installed theme after the zip's top
+      # folder, and menus and Customizer settings are stored under that name, so it must be "A".
+      - name: Create theme zip
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          mkdir -p build/A
+          rsync -a --exclude='.git*' --exclude='build/' --exclude='src/' --exclude='screenshots/' --exclude='README.md' ./ build/A/
+          (cd build && zip -qr "../lrmd-theme-${TAG}.zip" A)
+          unzip -l "lrmd-theme-${TAG}.zip" | tail -1
+
+      - name: Upload zip to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: lrmd-theme-${{ github.event.release.tag_name }}.zip

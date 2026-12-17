@@ -1,0 +1,290 @@
+/*
+Theme Name: LRMD A (klasikinis)
+Theme URI: https://lrmd.lt/
+Description: Variantas A pagal 2026-11-24_LRMD_dizainas_A_Klasikinis.html. Pagrindas – tema C (viršutinis meniu iš WordPress, Polylang, A−/A+).
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 8.2
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: lrmd2027
+*/
+
+/* Spalvos ir šriftai – iš dizaino failo A. */
+:root {
+  --navy: #25347f;
+  --navy-d: #17215a;
+  --gold: #d9a51c;
+  --cream: #f2ead6;
+  --paper: #fffdf6;
+  --ink: #1d1d1d;
+  --muted: #4b4f5a;
+  --line: #e3d9bd;
+  --dot: #c9bd99;
+  --photo: #e4dcc6;
+  --white: #ffffff;
+  --radius: 3px;
+  --tap: 52px;
+}
+
+html { font-size: 125%; -webkit-text-size-adjust: 100%; }
+html.txt-1 { font-size: 140%; }
+html.txt-2 { font-size: 160%; }
+
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.6; }
+img { max-width: 100%; height: auto; }
+a { color: var(--navy); text-underline-offset: .18em; }
+a:hover { text-decoration: none; }
+:focus-visible { outline: 4px solid var(--gold) !important; outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { text-wrap: balance; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); }
+h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 700; margin: 0 0 .6rem; }
+
+.lrmd-skip { position: absolute; left: -9999px; }
+.lrmd-skip:focus { left: 12px; top: 12px; z-index: 100000; background: #fff; padding: .5rem 1rem; }
+.lrmd-wrap { max-width: 1100px; margin-left: auto !important; margin-right: auto !important; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+
+/* ---------- Antraštė ---------- */
+.lrmd-strip { display: none; }
+.lrmd-head { position: relative; overflow: hidden; background: var(--cream); }
+.lrmd-head::before { content: "radio"; position: absolute; left: 50%; top: -40px; transform: translateX(-46%); font-family: Georgia, "Times New Roman", serif; font-size: 230px; font-weight: 700; color: rgba(37,52,127,.07); white-space: nowrap; line-height: 1; pointer-events: none; }
+.lrmd-head-row { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-top: 20px; padding-bottom: 20px; }
+.lrmd-head-row > .lrmd-brand { margin-right: auto; }
+.lrmd-brand { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--ink); flex: 1 1 12em; min-width: 0; }
+.lrmd-brand img { width: 54px; height: auto; flex: none; }
+.lrmd-brand b { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; line-height: 1.15; color: var(--navy); }
+.lrmd-brand small { display: block; color: var(--muted); font-size: .8rem; margin-top: 4px; }
+@media (max-width: 599px) { .lrmd-brand img { width: 42px; } .lrmd-brand small { display: none; } }
+
+.lrmd-tools { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.lrmd-tools > * { margin: 0 !important; }
+.lrmd-tools .lrmd-lang { display: inline-flex; align-items: center; min-height: 48px; padding: 0 .4em; font-weight: 700; }
+.lrmd-size { display: flex; gap: 8px; }
+.lrmd-size button, .lrmd-menu-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; min-width: 56px; padding: 0 .7em;
+  font: inherit; font-size: .9rem; font-weight: 700; line-height: 1;
+  color: var(--navy); background: var(--paper);
+  border: 2px solid var(--navy); border-radius: var(--radius); cursor: pointer;
+}
+.lrmd-size .big { font-size: 1.05rem; }
+.lrmd-size button:disabled { opacity: .4; cursor: default; }
+.lrmd-menu-btn { display: none; background: var(--navy); color: var(--white); }
+
+/* Meniu: tamsiai mėlyna juosta su auksine apatine linija */
+.lrmd-bar { background: var(--navy); border-bottom: 4px solid var(--gold); }
+.lrmd-bar .lrmd-wrap { padding-left: 0; padding-right: 0; max-width: 1100px; }
+.lrmd-topnav { position: relative; }
+.lrmd-menu, .lrmd-menu ul { list-style: none; margin: 0; padding: 0; }
+.lrmd-menu { display: flex; flex-wrap: wrap; padding: 0 20px; }
+.lrmd-menu > li { position: relative; margin: 0; }
+.lrmd-menu > li > a { display: flex; align-items: center; min-height: 56px; padding: 0 1em; color: var(--white); font-weight: 600; text-decoration: none; }
+.lrmd-menu > li > a:hover, .lrmd-menu > li:focus-within > a { background: var(--navy-d); }
+.lrmd-menu > li.current-menu-item > a, .lrmd-menu > li.current-menu-ancestor > a, .lrmd-menu > li.current_page_ancestor > a { background: var(--gold); color: var(--navy-d); }
+.lrmd-menu .sub-menu { display: none; position: absolute; top: 100%; left: 0; z-index: 1000; min-width: 16em; background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--gold); box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.lrmd-menu > li:hover > .sub-menu, .lrmd-menu > li:focus-within > .sub-menu { display: block; }
+.lrmd-menu .sub-menu a { display: flex; align-items: center; min-height: 48px; padding: .3rem 1rem; color: var(--navy); font-weight: 600; text-decoration: none; }
+.lrmd-menu .sub-menu a:hover { background: var(--cream); }
+
+@media (max-width: 899px) {
+  .lrmd-menu-btn { display: inline-flex; }
+  .lrmd-topnav { display: none; }
+  html.lrmd-menu-open { overflow: hidden; }
+  html.lrmd-menu-open .lrmd-topnav { display: block; position: fixed; inset: 0; z-index: 100000; overflow-y: auto; background: var(--navy); padding: 0 20px 2rem; }
+  html.lrmd-menu-open .lrmd-menu { flex-direction: column; padding: 0; }
+  html.lrmd-menu-open .lrmd-menu > li > a { min-height: 56px; font-size: 1.05rem; border-bottom: 1px solid rgba(255,255,255,.18); }
+  html.lrmd-menu-open .lrmd-menu .sub-menu { display: block; position: static; box-shadow: none; border: 0; background: var(--navy-d); }
+  html.lrmd-menu-open .lrmd-menu .sub-menu a { color: var(--white); }
+}
+
+/* ---------- Pradžia ---------- */
+.lrmd-main { padding-bottom: 2rem; }
+.lrmd-sheet { max-width: 1100px; margin: 0 auto; background: var(--paper); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.lrmd-pad { padding: 28px 32px; }
+.lrmd-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px 36px; align-items: center; }
+.lrmd-lead { font-size: 1.1rem; color: var(--muted); margin: 0; }
+.lrmd-photo { aspect-ratio: 3 / 2; background: var(--photo); color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; font-size: .85rem; border: 6px solid var(--white); outline: 1px solid var(--line); }
+.lrmd-photo p { margin: 0; }
+/* nuotrauka apkarpoma CSS: užpildo 3:2 rėmelį, centras šiek tiek aukščiau (žmonės) */
+.lrmd-photo.lrmd-photo-set { position: relative; display: block; padding: 0; overflow: hidden; background: var(--photo); }
+/* absolute: the crop does not depend on how the browser resolves percentage heights in the aspect-ratio box */
+.lrmd-photo .lrmd-photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.lrmd-doors { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; list-style: none; padding: 0 32px 28px; margin: 28px 0 0; }
+.lrmd-doors > li { margin: 0 !important; display: flex; }
+.lrmd-doors > li > .lrmd-door { flex: 1 1 auto; }
+.lrmd-door { display: block; height: auto; padding: 16px 18px; background: var(--navy); color: var(--white); text-decoration: none; border-radius: var(--radius); }
+.lrmd-door:hover { background: var(--navy-d); }
+.lrmd-door b { display: block; font-size: 1.05rem; line-height: 1.3; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: .06em; }
+.lrmd-door span { display: block; font-size: .88rem; line-height: 1.45; margin-top: 6px; color: #dfe3f5; }
+.lrmd-door.is-gold { background: var(--gold); color: var(--navy-d); }
+.lrmd-door.is-gold span { color: var(--navy-d); }
+
+.lrmd-two { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 0 44px; border-top: 1px solid var(--line); padding: 28px 32px; }
+.lrmd-two > * { min-width: 0; }
+.lrmd-band { display: inline-block; background: var(--gold); color: var(--navy-d); font-family: inherit; font-weight: 700; font-size: 1.05rem; line-height: 1.3; padding: .4em 2.4em .4em .8em; clip-path: polygon(0 0, 100% 0, calc(100% - 1.1em) 100%, 0 100%); margin: 0 0 16px; }
+.lrmd-newsbox > h2 { margin: 0 0 .4rem; }
+.lrmd-news { list-style: none; margin: 0; padding: 0; }
+.lrmd-news > li { padding: 14px 0; border-bottom: 1px dotted var(--dot); margin: 0 !important; }
+.lrmd-news > li > * { margin: 0 !important; }
+.lrmd-news > li:has(.lrmd-news-thumb) { display: grid; grid-template-columns: minmax(0,1fr) 150px; gap: 0 16px; }
+.lrmd-news > li:has(.lrmd-news-thumb) > :not(.lrmd-news-thumb) { grid-column: 1; }
+/* thumbnail on the right edge of the news column, as tall as the whole entry (date, title, excerpt).
+   The image is absolutely positioned so it fills the row height without making the entry taller. */
+.lrmd-news-thumb { grid-column: 2; grid-row: 1 / span 3; align-self: stretch; position: relative; min-height: 96px; }
+.lrmd-news-thumb a { position: absolute; inset: 0; display: block; }
+.lrmd-news-thumb img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover; border-radius: var(--radius); display: block; }
+@media (max-width: 599px) { .lrmd-news > li:has(.lrmd-news-thumb) { grid-template-columns: minmax(0,1fr) 104px; gap: 0 12px; } }
+.lrmd-news-date { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); }
+.lrmd-news-title { font-size: 1.06rem !important; line-height: 1.35; }
+.lrmd-news-title a { color: var(--navy); font-weight: 700; }
+.lrmd-news-excerpt { font-size: .92rem; color: var(--muted); }
+.lrmd-news-excerpt p { margin: 4px 0 0; }
+.lrmd-news-excerpt .wp-block-post-excerpt__more-text { display: none; }
+.lrmd-more a, .lrmd-pager a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+.lrmd-more { margin-top: .4rem !important; }
+.lrmd-pager { margin-top: 1rem; }
+
+.lrmd-side { margin-bottom: 28px !important; }
+.lrmd-rows { margin: 0 0 12px; }
+.lrmd-rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px dotted var(--dot); }
+.lrmd-rows dt { font-weight: 700; }
+.lrmd-rows dd { margin: 0; text-align: right; }
+.lrmd-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 1.3em; background: var(--navy); color: var(--white); font-weight: 700; border-radius: var(--radius); text-decoration: none; }
+.lrmd-side p { margin: 0 0 12px; }
+.lrmd-weekly, .lrmd-events { list-style: none; margin: 0; padding: 0; }
+.lrmd-weekly li, .lrmd-events li { margin: 0 !important; padding: 10px 0; border-bottom: 1px dotted var(--dot); }
+.lrmd-weekly strong { display: block; color: var(--navy); }
+.lrmd-events li > span small { display: block; font-size: .88rem; color: var(--muted); }
+
+/* ---------- Vidiniai puslapiai ---------- */
+.lrmd-page-body { padding: 28px 32px; background: var(--paper); max-width: 1100px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+.lrmd-article { max-width: 40em; }
+.lrmd-article > .wp-block-post-title { margin: 1rem 0; }
+.lrmd-article .wp-block-post-content { overflow-wrap: anywhere; }
+.lrmd-article .wp-block-post-content > * { max-width: 40em; }
+.lrmd-article ul, .lrmd-article ol { padding-left: 1.3em; }
+.lrmd-article table:not(.wp-block-table table) { display: block; overflow-x: auto; width: auto !important; max-width: 100%; }
+.lrmd-article .wp-block-post-content [style*="font-size"] { font-size: inherit !important; }
+.lrmd-article .wp-block-post-content [style*="font-family"] { font-family: inherit !important; }
+.lrmd-article .wp-block-post-content :is(iframe, embed, video, object) { max-width: 100%; }
+.lrmd-article td, .lrmd-article th { border: 1px solid var(--line); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+/* Legacy dokumentų lentelės (Sekretorius): tuščia išdėstymo eilutė (su width atributais) paslepiama,
+   datos ir PDF nuorodos neskaidomos per žodžius */
+.lrmd-article tr:not(:has(td:not(:empty))) { display: none; }
+.lrmd-article td:has(> strong:only-child), .lrmd-article td:has(> a:only-child[href$=".pdf" i]), .lrmd-article td:has(> a:only-child[href$=".doc" i]), .lrmd-article td:has(> a:only-child[href$=".docx" i]) { white-space: nowrap; overflow-wrap: normal; }
+.lrmd-postnav { display: flex; flex-direction: column; gap: .5rem; margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+
+/* ---------- Poraštė ---------- */
+.lrmd-foot { background: var(--navy); color: var(--white); border-top: 6px solid var(--gold); margin-top: 2rem; }
+.lrmd-foot a { color: var(--white); }
+.lrmd-foot-grid { display: grid; gap: 20px 44px; grid-template-columns: minmax(0,1fr); padding-top: 30px; padding-bottom: 36px; }
+@media (min-width: 760px) { .lrmd-foot-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.lrmd-foot h2 { color: var(--white); font-family: inherit; font-size: 1rem; margin: 0 0 6px; }
+.lrmd-foot p { margin: 0 0 4px; }
+.lrmd-foot .lrmd-tel { font-weight: 700; }
+
+/* ---------- Mobile (pradžia) ---------- */
+@media (max-width: 899px) {
+  .lrmd-hero, .lrmd-two { grid-template-columns: minmax(0,1fr); }
+  .lrmd-doors { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .lrmd-pad, .lrmd-two { padding: 20px; }
+  .lrmd-doors { padding: 0 20px 28px; }
+}
+@media (max-width: 599px) {
+  .lrmd-doors { grid-template-columns: minmax(0,1fr); }
+  .lrmd-photo { aspect-ratio: 16 / 9; }
+}
+
+.lrmd-article:has(.lrmd-subnav) { max-width: none; }
+/* Submenu dešinėje (pvz. Archyvas puslapyje) */
+.lrmd-subnav { float: right; clear: right; width: 15em; max-width: 45%; margin: 0 0 1.2rem 1.6rem; padding: .8rem 1rem; background: var(--white); border-top: 4px solid var(--gold); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.lrmd-subnav-title { font-size: 1rem !important; margin: 0 0 .4rem !important; color: var(--navy); }
+.lrmd-subnav ul { list-style: none; margin: 0; padding: 0; }
+.lrmd-subnav li { margin: 0; border-top: 1px solid var(--line); }
+.lrmd-subnav a { display: flex; align-items: center; min-height: 48px; font-weight: 700; }
+.lrmd-subnav-child a { padding-left: 1em; font-weight: 400; }
+@media (max-width: 599px) { .lrmd-subnav { float: none; width: auto; max-width: none; margin: 0 0 1rem; } }
+
+/* Varžybos: geltonos plytelės ir varžybų submeniu */
+.lrmd-cblocks { list-style: none; margin: 0 0 1.5rem; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); gap: 12px; }
+.lrmd-cblocks > li { margin: 0 !important; }
+.lrmd-cblock { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 14px 16px; background: var(--gold); color: #141010; text-decoration: none; border-radius: 3px; }
+.lrmd-cblock:hover { filter: brightness(.94); }
+.lrmd-cblock b { font-size: 1.1rem; line-height: 1.25; margin-bottom: .3rem; text-decoration: underline; text-underline-offset: .15em; }
+.lrmd-cblock span { font-size: .9rem; line-height: 1.4; }
+
+/* In Memoriam (LY Silent Key): sąrašas pagal metus ir asmens puslapis */
+.lrmd-obit-meta { padding: .8rem 1rem; border-left: 4px solid var(--gold); background: rgba(0,0,0,.03); }
+.lrmd-obit-photo { margin: 1rem 0; max-width: 22em; }
+.lrmd-obit-photo img { width: 100%; height: auto; border-radius: 3px; display: block; }
+.lrmd-obit-list { list-style: none; margin: 0 0 1.2rem; padding: 0; }
+.lrmd-obit-list li { padding: .45rem 0; border-bottom: 1px dotted var(--line); }
+.lrmd-obit-dates, .lrmd-obit-place { color: var(--muted, #555); font-size: .92em; }
+.lrmd-obit-source, .lrmd-obit-none { font-size: .92em; color: var(--muted, #555); }
+
+/* Naujienų archyvas: nuoroda pradžioje ir puslapiavimas */
+.lrmd-archive-link { display: inline-flex; align-items: center; min-height: var(--tap, 52px); font-weight: 700; margin-top: .6rem; }
+.lrmd-news-archive .lrmd-news-title { margin: .2rem 0 0; font-size: 1.08rem; }
+.lrmd-pager ul.page-numbers { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 1rem 0; }
+.lrmd-pager .page-numbers { display: inline-flex; align-items: center; justify-content: center; min-width: 2.6em; min-height: 44px; padding: 0 .7em; border: 2px solid currentColor; border-radius: 3px; text-decoration: none; }
+.lrmd-pager .page-numbers.current { background: var(--navy, #34388d); color: #fff; border-color: transparent; }
+
+/* Koordinatorius: nuotrauka dešinėje, tekstas kairėje */
+.lrmd-manager-block { display: flex; align-items: flex-start; gap: 1.4rem; margin-bottom: 1rem; }
+.lrmd-manager-text { flex: 1 1 auto; min-width: 0; }
+.lrmd-manager-photo { flex: 0 0 13em; max-width: 42%; margin: 0; }
+.lrmd-manager-photo img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.lrmd-old-link { margin-top: 2rem; }
+
+/* Dokumentų lentelės: metų antraštės (kaip „Nario mokestis“), dedamos virš lentelės; atvirkštinis kampas */
+.lrmd-band { display: inline-block; background: var(--gold, #d9a51c); color: #17215a; font-weight: 700; font-size: 1.05rem; line-height: 1.3; padding: .4em 2.4em .4em .8em; clip-path: polygon(0 0, 100% 0, calc(100% - 1.1em) 100%, 0 100%); margin: 0 0 16px; }
+.lrmd-band-rev { clip-path: polygon(0 0, 100% 0, 100% 100%, 1.1em 100%); padding: .4em .8em .4em 2.4em; }
+.lrmd-year { margin: 1.6rem 0 .5rem; font-family: inherit; }
+.lrmd-doc-table { width: 100%; border-collapse: collapse; margin: 0 0 .4rem; }
+.lrmd-doc-table td { padding: .35em .5em; vertical-align: top; border-bottom: 1px dotted var(--line, #e3d9bd); }
+.lrmd-doc-table td a { font-weight: 600; }
+.lrmd-protocols li { margin: 0; }
+
+/* ---------- Lentelės mobiliajame (2026-12-13) ----------
+   Siaurame ekrane lentelės langeliuose žodžiai neskaidomi per vidurį: lentelė slenkama horizontaliai. */
+@media (max-width: 899px) {
+  .lrmd-article td, .lrmd-article th { overflow-wrap: normal; word-break: normal; }
+}
+.lrmd-two { border-top: 0; }
+
+/* ---------- Formos (Contact Form 7, pvz. /prasymas/) (2026-12-13) ---------- */
+.wpcf7-form p { margin: 0 0 1rem; }
+.wpcf7-form label { font-weight: 600; color: var(--navy); }
+.wpcf7-form :is(input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea) {
+  display: block; box-sizing: border-box; width: 100%; max-width: 28em; min-height: 48px; margin-top: .3rem; padding: .55em .7em;
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--white); border: 2px solid var(--line); border-radius: var(--radius);
+}
+.wpcf7-form textarea { min-height: 7em; }
+.wpcf7-form :is(input, textarea):focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--navy); }
+.wpcf7-form .wpcf7-acceptance .wpcf7-list-item { margin: 0; }
+.wpcf7-form .wpcf7-acceptance label { display: inline-flex; gap: .6em; align-items: center; font-weight: 400; color: var(--ink); cursor: pointer; }
+.wpcf7-form input[type="checkbox"] { width: 1.3em; height: 1.3em; accent-color: var(--navy); }
+.wpcf7-form .wpcf7-quiz-label { display: block; margin-top: .3rem; font-weight: 400; color: var(--ink); }
+.wpcf7-form input[type="submit"] {
+  min-height: 48px; padding: .6em 1.6em; font: inherit; font-weight: 700; color: var(--white);
+  background: var(--navy); border: 0; border-radius: var(--radius); cursor: pointer;
+}
+.wpcf7-form input[type="submit"]:hover { background: var(--navy-d); }
+.wpcf7-form input[type="submit"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wpcf7-form .wpcf7-not-valid-tip { display: block; margin-top: .25rem; color: #a3261b; font-weight: 600; font-size: .95rem; }
+.wpcf7-form .wpcf7-response-output { margin: 1rem 0 0 !important; padding: .7em 1em !important; border-radius: var(--radius); }
+
+/* ---------- Paveikslėlių lygiavimas turinyje (2026-12-17) ----------
+   WordPress bloko tema plukdo .alignleft/.alignright tik tiesioginius turinio vaikus. Klasikinio redaktoriaus
+   paveikslėliai būna <p> viduje, todėl plukdome juos bet kuriame gylyje, kaip redaktoriuje. */
+.lrmd-article .wp-block-post-content .alignright { float: right; margin: .3em 0 1em 1.5em; }
+.lrmd-article .wp-block-post-content .alignleft { float: left; margin: .3em 1.5em 1em 0; }
+.lrmd-article .wp-block-post-content .aligncenter { display: block; margin-left: auto; margin-right: auto; }
+.lrmd-article .wp-block-post-content :is(.alignleft, .alignright) { max-width: 50%; height: auto; }
+.lrmd-article .wp-block-post-content .wp-caption.alignright,
+.lrmd-article .wp-block-post-content .wp-caption.alignleft { max-width: 50%; }
+@media (max-width: 599px) {
+  /* telefone – paveikslėlis per visą plotį, tekstas po juo */
+  .lrmd-article .wp-block-post-content :is(.alignleft, .alignright) { float: none; display: block; max-width: 100%; margin: .5em auto 1em; }
+}

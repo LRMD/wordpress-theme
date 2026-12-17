@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LRMD svetainė – variantas a. klasikinis lrmd</title>
+<style>
+
+body{margin:0}
+.ka{container-type:inline-size;--navy:#25347f;--navy-d:#17215a;--gold:#d9a51c;--cream:#f2ead6;--paper:#fffdf6;--ink:#1d1d1d;--muted:#4b4f5a;--line:#e3d9bd;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:var(--fs);line-height:1.6;color:var(--ink);background:var(--cream)}
+.ka *{box-sizing:border-box}
+.ka a{color:var(--navy);text-underline-offset:.18em}
+.ka .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.ka .hd{position:relative;overflow:hidden}
+.ka .wm{position:absolute;left:50%;top:-40px;transform:translateX(-46%);font-family:Georgia,"Times New Roman",serif;font-size:230px;font-weight:700;color:rgba(37,52,127,.07);white-space:nowrap;line-height:1;pointer-events:none}
+.ka .hrow{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-top:20px;padding-bottom:20px}
+.ka .brand{display:flex;align-items:center;gap:16px;text-decoration:none;flex:1 1 12em;min-width:0}
+.ka .brand img{width:54px;height:auto;flex:none}
+.ka .brand b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--fs)*1.4);line-height:1.15;color:var(--navy)}
+.ka .brand small{display:block;color:var(--muted);font-size:calc(var(--fs)*.8);margin-top:4px}
+.ka .tools{display:flex;gap:8px;margin-left:auto}
+.ka .tb{min-height:48px;min-width:56px;padding:0 .7em;font-family:inherit;font-size:calc(var(--fs)*.9);font-weight:700;color:var(--navy);background:var(--paper);border:2px solid var(--navy);border-radius:3px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.ka .tb.big{font-size:calc(var(--fs)*1.05)}
+.ka .tb:disabled{opacity:.4;cursor:default}
+.ka .tb.menu{display:none}
+.ka .nav{background:var(--navy);border-bottom:4px solid var(--gold)}
+.ka .nav ul{list-style:none;margin:0 auto;padding:0 20px;max-width:1100px;display:flex;flex-wrap:wrap}
+.ka .nav a{display:flex;align-items:center;min-height:56px;padding:0 1em;color:#fff;font-weight:600;text-decoration:none}
+.ka .nav a:hover{background:var(--navy-d)}
+.ka .nav a.on{background:var(--gold);color:var(--navy-d)}
+.ka .nav .en{margin-left:auto}
+.ka .sheet{background:var(--paper);max-width:1100px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.ka .pad{padding:28px 32px}
+.ka .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 36px;align-items:center}
+.ka h1{font-family:Georgia,"Times New Roman",serif;font-size:calc(var(--fs)*1.9);line-height:1.15;color:var(--navy);margin:0 0 12px}
+.ka .lead{font-size:calc(var(--fs)*1.1);color:var(--muted);margin:0}
+.ka .photo{aspect-ratio:3/2;background:#e4dcc6;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:calc(var(--fs)*.85);border:6px solid #fff;outline:1px solid var(--line)}
+.ka .band{display:inline-block;background:var(--gold);color:var(--navy-d);font-weight:700;font-size:calc(var(--fs)*1.1);line-height:1.3;padding:.4em 2.4em .4em .8em;clip-path:polygon(0 0,100% 0,calc(100% - 1.1em) 100%,0 100%);margin:0 0 16px}
+.ka .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:28px 0 0}
+.ka .door{display:block;height:100%;padding:16px 18px;background:var(--navy);color:#fff;text-decoration:none;border-radius:3px}
+.ka .door:hover{background:var(--navy-d)}
+.ka .door b{display:block;font-size:calc(var(--fs)*1.1);line-height:1.3;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.06em}
+.ka .door span{display:block;font-size:calc(var(--fs)*.88);line-height:1.45;margin-top:6px;color:#dfe3f5}
+.ka .door.gold{background:var(--gold);color:var(--navy-d)}
+.ka .door.gold span{color:var(--navy-d)}
+.ka .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 44px;border-top:1px solid var(--line)}
+.ka .news{list-style:none;margin:0;padding:0}
+.ka .news li{padding:14px 0;border-bottom:1px dotted #c9bd99}
+.ka .news .d{display:block;font-size:calc(var(--fs)*.82);font-weight:700;color:var(--muted)}
+.ka .news a{font-size:calc(var(--fs)*1.06);font-weight:700;line-height:1.35}
+.ka .news p{margin:4px 0 0;font-size:calc(var(--fs)*.92);color:var(--muted)}
+.ka .more{display:inline-flex;align-items:center;min-height:56px;font-weight:700}
+.ka .rows{margin:0 0 12px}
+.ka .rows div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px dotted #c9bd99}
+.ka .rows dt{font-weight:700}
+.ka .rows dd{margin:0;text-align:right}
+.ka .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 1.3em;background:var(--navy);color:#fff;font-weight:700;border-radius:3px;text-decoration:none}
+.ka .side{margin-bottom:28px}
+.ka .foot{background:var(--navy);color:#fff;border-top:6px solid var(--gold)}
+.ka .foot a{color:#fff}
+.ka .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px;padding-top:30px;padding-bottom:36px}
+.ka .foot h2{font-size:var(--fs);margin:0 0 6px;color:#fff}
+.ka .foot p{margin:0 0 4px}
+@container (max-width:999px){.ka .doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:759px){.ka .hero,.ka .two,.ka .fgrid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:599px){
+  .ka .doors{grid-template-columns:minmax(0,1fr)}
+  .ka .tb.menu{display:inline-flex}
+  .ka .nav{display:none}
+  .ka .nav.open{display:block}
+  .ka .nav ul{flex-direction:column;padding:0}
+  .ka .nav li+li{border-top:1px solid rgba(255,255,255,.18)}
+  .ka .nav a{padding:0 20px;font-size:calc(var(--fs)*1.08)}
+  .ka .nav .en{margin-left:0}
+  .ka .wm{font-size:130px;top:-20px}
+  .ka .brand img{width:42px}
+  .ka .brand small{display:none}
+  .ka .pad{padding:20px}
+  .ka .photo{aspect-ratio:16/9}
+}
+
+html,body{margin:0}
+.demo{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:15px;line-height:1.45;color:#4b4f5a;background:#fff;border-bottom:1px solid #ddd;padding:8px 20px}
+.demo b{color:#1d1d1d}
+</style>
+</head>
+<body>
+<div class="demo"><b>Variantas A. Klasikinis LRMD.</b> Svetainės lrmd.lt išvaizdos pavyzdys. Nuotraukos ir tekstai pavyzdiniai.</div>
+
+<div data-root class="ka" style="--fs: 20px">
+  <header class="hd">
+    <div class="wm" aria-hidden="true">radio</div>
+    <div class="wrap hrow">
+      <a class="brand" href="#">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAADXCAYAAAD7nmRGAAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAABlqSURBVHjaYvj//z8DPjyUgbpGewLDMAUAAcQ0XD0GjDQHc41n80H0cPQfQAAN24hTkX5fv7B0HZgejv4DCCCm4ZrbUtzPgXMaiB6OuQ4ggJiGa24LsL4OZoPo4ZjrAAKIaTjnNhgYjrkOIICYhnNug4HhmOsAAohpmOW2BFhu+/yNncG5PA5MD8dcBxBAwyri5MU+wnPboj0GDE/f8IHp4ZjrAAKIaTjltkyfMwqw3LZwtx5YHEQPx1wHEEBMwzW3fYJGFogejrkOIICYhktua47fh5HbYABLrgsY6n4GCKBhEXF2ug/rzTSeouQ2Pq6fDKcnz2Yw13iGkeuAubN/qPsZIICYhkNuS/E4h5Hb4l0vMfACIy/b9yRGrgPVhUN9ABoggJiGa26Lc7nAsO+8EgNIDkeuG9J1HUAAMQ3X3AYCFfOcGU7dkB6WuQ4ggJiGa26D8aduNh+WuQ4ggJiGa26D8U/ekMKZ68rDjg7ZXAcQQEzDObfBAK5c52R4D2zOUPQ/QAAxDefcBgP4ch3InKGY6wACiGm45zZCuQ4kNhRzHUAAMQ333DZccx1AADGNhNw2HHMdQAAxDbHcVkBObhuOuQ4ggJiGUKQJWGk9Jju3oec6aZFPQzrXAQTQUMpxBRneZwTIzW3Iue7GYxGGXL/TQzrXAQQQ0xDKbfmU5jYYWLjbADxyMpRzHUAAMQ233LaodD3DjblTwBjExgbWH9VgePaGb0jnOoAAYhoKuS3c/irVchsMTN5kNqRzHUAADYUcV5DudZbium245TqAAGIaCrlNCpgrqJnbhkOuAwggppGY24ZDrgMIIKaRmtuGeq4DCCCmkZrbhnquAwggppGc24ZyrgMIIKaRnNuGcq4DCCCmkZ7bhmquAwggppGe20jIdQ2DKZAAAohpMOe2thW2dMltxOQ60FgpyH2DJawAAohpsOY2UOoH5QJ65DZich10rLRgsAQUQACxDKLcpoCc20CpHwQoyW2gnAIabMYFQJOqcd2BGLmuKuIw0F4beK7L9jsJz3UMDO0Tbt6o/DDQ4QUQQIMpx9UPZG5DznXo9g7GXAcQQCyMjIyDIrcFWt9IoEZuu/FYlGh7cakF2QeyFxRpgzXXAQTQYCkq63P9TjFQI7e1rbCh2DEg+0ARB7J/8kZTOB+0+6cs7KhAQEMEKNcNaCsTIICYBkNui3e9mEDNuo1SAMtlIPtB7kBuYWrIvmEA1cUD3cIECKABjzgxgW/1OVTKbdQE2PqPsLoOWhcPaF0HEEBMA53bgKk3AVQE0SK3dSTtpUmuA5UOA53rAAKIaaBzGyhgaJHbqiKOgDvTIHo45jqAAGIajrkNtFI5zhWSIEC0s+H9YZfrAAKIabjlNlAAT8neilZk7gEPYw2nXAcQQEzDLbeB6jWYuTAA4rcn7h1WuQ4ggJiGU24DdivAmxVxDX/l+p8eNrkOIICYhktu05R9y1AZcRg6IiICxuhs0OgHqP4bDrkOIICYhkNuAwVme/JuMBuUEyrnujJ8+go9EuorhA8D7Yl7wOqHeq4DCCCm4ZDbQE1+0IgGZMjLluH6Y2EUeRC/HSgOyyHk9O8GW64DCCCmoZ7bQE192OFroANpYGZi5hh9sDwIgOrBQOsbZOc6mN6BzHUAAcRC39x2muq5be95RQaN5Byi1GZN8aLID7BcFu9yEZwQkGcOYLluJZ1mDgACiG45Tpj3+3xajZLQE6w7qg6OpIHOdQABxESn3OYQ5XTFAVduW39Uk+4zAOQC0KmzG4DuhU1DDVRdBxBATHTKbVjrNlCqBUXmwj1DI7fBwORNpgOe6wACiGmgchu4mATWFaDUC0rFtAIyIp/BAUxOF2Aw5zqAAKJ5xIGO0sWV20CeBKVeWgKQHe1Jexg21K8ke7B5MOY6gABionVuAx2liy23gVIrrXMbegROzdlKVjdgMOY6gABionVug/Wx6J3bQMvuAhsiGRbtNoDnBPDICTD3USvnEZHraHaEMEAAMdE6tyE8Sf/cBhoxAS0eCmgMh49XggBomocadR6hXAdauQbqv9LCbwABxDQccxu2AM4Gdr5huQFUdFOryMSX66ARSpMNIwABxDRccxu2yIPlBvBQmcE9utR1tMp1AAHENNxzGzLYc04JzoYdvzFUcx1AADGNhNyGXOcNxGgKLXIdQAAxjZTcBhtiG4jRFNAmEtDMCDXtAwggppGS28D1GlI34BmV3YEv14EaQ6B5SGrmOoAAYhopuQ08xAZdsgcCp25K0yzXwZZHIOc60OgRNXMdQAAxjZTcBpr1hs2SQwLVgGZ1HewgU1rmOoAAYhruuQ20nnJazjYG5Os3QaMptGqorD+mCT8+mJa5DiCAmKiU2xIGW24DrUPZ0LCCYW/nIpQle6ARlCk0TEToxwfTKtcBBBBVIg750r3Bkts0ZF+jFI0gAFpzEtcVSPNJW+RDu2mV6wACiIkauQ12xeVgrNuQgan6UwZp4S80t4ceuQ4ggJiGY26Dpfqpm8xRBpdBgbaobB148Sw97KdlrgMIIGZKc9vkrO0J0iKfwXzQmkZYQIEaBHvBy+U0ByTinr7hBTf5VxzQYfj8nZ3BQOklAzvrXzA2UH4BFqe1/WbAHA7CoAbLz98sDBxs/8B8kBu+/WQzuPs2buHbN3vJWhEGEEAU5TjkyxsGY78N0fTXZ8iZ6o1U/72h2uzAQOU6gABioiS3wS5vGOx1G6ze2YCU+10N79HFTlrVdQABxESN3AZy3GDNbeh9LOSGCr3qWlrkOoAAYqJGbgM5bjDnNuQcgNxQoZedtMh1AAHERI3cBguQwZzbBhLQItcBBBDTSMltIIC8N+4zHVdO0yLXAQQQ00jKbYFWiPHK0zSYHaBnrgMIIKaRkttACQt5oHn3eSW616+ghB4PXRxMaa4DCCCmkZDbQHvDQespYQA0SIBrHx2tcx1owBt2AgQluQ4ggJiGa24DFUmgGYJ9nYvge8NhdRvy1mJ65zrkK9Bw5DqiJgoBAohpuOY2UEMAdDiNFNL5JqBIi+sKotlcHHGjOIgr0LDlOmHe70StfgYIICYic1vBUK3bYADkRufyuAGNNPAgANrxwei5DrSzCbSagJA5AAHERESkoVxxOdRakqCiCRRhFfOcB83mSeRDu3HkOoJ1HUAAEZPj4JfuDcXcBjouY7C5jxq5DiCAmIjIbfmjoySDL9cBBBDTcM5tgxlQmusAAogJX25DvuJyNLfRN9eBjuAArZzDpRcggPDlOPjlDaO5jf65DgRAK+dw5TqAAGLCl9tgfaDR3IYAoP0HoM49OsYGpKGrmpEx+rmZ+HIdSBxXrgMIIBZq5zbIuVqvCTTRRRmevuUFp7ihcr4JDGjKvWVYWLoOQxzU5UAPk2pgWKAfwwhawAQ6Eh8514HCFJTrYF0W2GlFsFx352m7w80blQeQzQEIICZq5zZQpIHqRXwYNKIBGoYCLValx4oregAXLPvKnYhcHkFOrgMIIJaBrNtgy+VAqRVfziPngFAZ6MozEE2qftCxT6T60Vz9KXhREpxPwrmY5OQ6gABiITm3dQeQNGrRvsIORYyH8ycwIE/CVxmDIg+0/QnfaD3MA+QAkJtJ1Q9a1kdqxKGvYTEjcU0LKNeBZjBApRnIbuTbRUC5bs5Oo/qbNxjgEQcQQEy0zG2gUQtQxCNj0Gl36KPzsNwxFAFsnx0ogJGLfWfDu2S1MIOsbxLVwgQIIBZa5Ta8EfqdlST1oAqdnuDJGx6ScmcANMxcjO6BB7FBLU/kfQugsCRmzznsCjTYZUz4ch1AALHQu24DpUrYMbwwgLypHquHNg7ersdJUMRBZ9ZN1Z6ASGCx+Qwl0kjJdaCIg13GhK+uAwggFlrmNkIX78HsGuipFkrAqZtSKP4F9/OQ6rfTt2SgEUocQL8CDVeuAwggpoEcJQGZmzPVi2EoA1C4IO8nB+U2F6RuAKlbltEP7cZV1wEEEAv6FZegliC16jZQX+T6IxFw44OSmWhy7wsgF5DaHUCu54KBuQLZr6CwzPYlof5HOrQbOdfBiktYrgMIIBZgefnguW4GaMcIOMfxcf5CtJje8kFbfV/IynGgSIPdQQpasANb+wHrvxEbeZR0B8gr/kjrDoBWjMHqOeRONyn1G8pQmfAncOL+hHSEFXKiB7bWHwAEELioPHRZvhFmCfJZHegLOSkBoM4p8qYLXqS7AoY6OI1Uz6GIA+s3kiMNGP6gRIC6ieY0Sh346gNXI0AAgRsnwFy3YM6ODNDyBAVYvQbqb4FiHFTfgcbmQCMByGvvyQGgk+xAHVNYUQJqMoPGNgldjxnfHUSyXZURh8DmYxsEIFxSkNZYAoUTyB70rcvkHMkBiiTkLWuwiITltpUHtReASkmAAIJ3B0C5bt95pfmgrA4KWFiTFDnXnbwRSFn/DbQ0br4LyiAtaNwStPkRX5FJToJBvumD0gRHVPF6QwYj4ki1FxZJlfNc8OY2EBsggOAjJ6Bc17nK+gE8QKE3WsBamcjLpynq9wA9swjtjJHhUGSeRMtd5NRvxOY2EB8ggFCGvB6+4m+E1UOgOgjWJKVmXQcCoOMqkPdmg1IqqPEyFAAoB4PCAoaR6zlkceS9eKBpLJj4kze8ZNVtoG3asNwGAgABhHEJuLdz2f4tTUsdYLEMG7kH5TZQEQeqb/AVAaCRET7un3BP4ioCQQ4FtVaRA4SaHfFFpevBpQQosGAt28EMQCcfgep/J2B4gwAsvGHjoUBxUG5LhKkHCCCMaZ07TwVBuc4BFPuwXEdKXUds4IOa26NLH3DXbcilGzQXNiLrAQggjIlU0DgYsIN3gNZ13SjAXbeBwhftUIRGWN0GAwABhHXNCTTX0byuGwWQNSzOwJY8ct2GHL4ztxmDBkcmoOsDCCCsETecch1ouG0wL48AZQpQWwJXbgO2JCdiux0LIIBwLs8bLrkO1Cdd37Ac3Fgh92ZiWuY2UKYgNbeBAEAA4Yy44VbXgdwLuqaFHgfT0Dq3gQBAAOE9EoqJ3echH9evBH3lF+BjjH79YYUOwKIedzQYwY3HYgz3XwgysLP8ZYAdWQXyA2jKZe95ZYY3n7gGPLf1pe9k6F1rBe/Tgu5vhbm1Z43Vh6sPxSLfvtn7A5t+gADCu3cAlOtmbjU+gLwZYajkOlC3BDSwDerDZU/xRjllAXTHzlDObSAAEEAEt1m9/czZiLwZIQfamx9KdR1owBw0hYRc7w1kkUlJ3QYDAAFEMOJAuW75fp0N8FznegFeycNyHTWv96JlDkQeI0U+OmOo5TYQAAggorYSv/nEWYg8fZ6LlOtAp65WI22OH8wA+QhGat70Qc3c1rXaimBuAwGAACIq4kC9dtDINPKyaFiua11hM+BFDym5bjDXbaCqZ8cZlYnE3GoMEEBEn7oAGpnGluvQL0oYBeTnthlbTYjKbSAAEEBERxy+XId+PclgBQN1lhexue3YNdmJxN4hDhBAJJ0sNNRzHew4JhCg91lehHLbnB1GD4CR1kCseQABRFLEDeVcB3IX8gosep/lRSi3gZaOkGIeQACRfHreUMx16Gd5IZ9oO1C5DbSYCS23LSDFTIAAIjniQLlu8kbTBbDVu4M114HcgPMsr/nOA5rbQG6DLSwiJ7eBAEAAkXsmcyO2tRGDKdeBOtjoZ3mBEhtoBIWeM++w3IY8poscPuTkNhAACCCyIg6U64CpZ8Jgz3Xo4NN3Noanb3nonttAALYnALasn5LcBgIAAUTJvQON0DG1QZnrQCkcfYkcqHhaVLaepjc3YsttoDbBJ9Q7UynKbSAAEEBkRxyovwEaU0POdbCZ5sGQ60D1CWhmwCw3FWWMEhR5U7K3DencBgIAAUTp3ToTkHMdrKU0mOo6UEoHLXFHXkFFj+koWuY2EAAIIIoiDj3XIQfIYKvrQDkQuehE7ozTO7eBEjUluQ0EAAKIGvfHoeQ62GjAYOzXLUTqf9Lypg9CuW36FhOKchsIAAQQxRE3lHIdaEIVBmh50weh3AZa6k+pHQABRK07UodMrhvoluSs7cYXKM1tIAAQQFSJOFiug9UhgzXX0WN5HqHcdu+5QCE17AEIIGreAz4BOp80aHMd7PAXEEDeLUS3luROowPoh6mRCwACiGoRB8p1oPmkwZrrQH3MOKSWJC1ukiSU20CLjKllF0AAUTPHgSKvAdQ/GWy5DhRpoCV5sAYJ8oDvUMxtIAAQQEzUDiTkgwAGMteBIgu0+gy07wy0BB15sLkC2Bmn9jmZ9MxtIAAQQFSPOMhBAAOf60CjOKBchnwRElgcGGnI3YKhmNtAACCAmGgRaIMl1yEDUD8TtJuWFhOo6LkNdKAOLXMbCAAEEE0iDj3XDfQYJmgJOmiLLi1OX0DPbTA+LXMbCAAEEBOtAgs51yFf3wzLdfTcrE/tohFfbgPxYY0g0KwELXIbCAAEEM0iDj3XwXIZKNeBzp/MAfLpNS9Gr1ES5NwGarmCNszQIreBAEAAMdHSY9BDb8Bs5LoN/YS4oQrw5jZgZII2zNDKboAAomnEoR96A8t1yCfEDdVcRyi3LdunQ7PcBgIAAcREaw8iH3oznHIdEbktkZb2AwQQzSMOlOtAI+LDKdcRym3IRzfRCgAEEBM9PAoaER9OuY5QbkM+uolWACCA6BJx6AcBDOVcNxhyGwgABBATvTyMfPzGUM51gyG3gQBAANEt4oZDrhssuQ0EAAKIhZ4eRz7gDZbrQGOHsCPaYQe+EQLELK2DneBHrHpihsMGS24DAYAAomvEQXJd2QFgxDnAch3sKjL0k7/xAWzXgFGqXiM5Z8jkNhAACCAmehc3oFwHW1kMynWwo+kHe103mHIbCAAEEAu9AwBy6E3dgUBgruOFplpYLiM215F7LDwt6jbo8RZ0zW0gABBALAOReqGH3jiA7hNAPsyU2LqO3ie+4sttoO1m9M5tIAAQQEwDEXGgXAcay0M/amowtjDRc5s00n100ENA6Z7bQAAggJgGKkBAY3nIR01hS9WDsW5DPuAaugi4cSDcBRBAAxZx6AcBDMZchy23wdawIB3d9GAg3AYQQEwDGTDIBwFQmuuwXfEMw+SeEEtEbpswUGEHEEAsAxlx4FwnULsAmKoTyG1hktJXA61enrzRnKilDETmtg8DFXYAATSgOY7auY5gJ1v2DXjJHmit5VDObSAAEEADHnG0qOtAOQL51g30459AOQffYqXBnttAACCABjziaJHrQBv3QX09GDbNTUXZSgwCOXiWCA723AYCAAE0KCIO/dAbWrQwQWOiyLcbw+4fH4q5DQQAAmhQRBwUwA+9oVVdB7pCExloyb0ZkrkNBAACaNBEHPTQG5RcB0rt1Mx16CcKod8WPFRyGwgABNBgynEgUAjbkgzKdbDUTs1ch2+AGl9uq1noOGhyGwgABNCgijhsh97Ach3o/jTQGCGl24GRJ1iJzW2kHgJKDwAQQIMtx4HABGxHTYEaF6AIRc4F5PblYODLd3aichspR+7SCwAE0KCLOFy5DgRAjRdkPqkAXd/1x6LE5rbGwZTbQAAggAZjjqNZrkPevA8Ce84pEcxt0KObJgy2AAIIoEEZcdTOddLQJRLIF8GDxi1Bx9mj5zbQgDRybqP06CZaAYAAGqw5jqJcB4qgG3OnwPHezkUokQYClXNdseY2So/cpRcACKBBG3Hoh95Qq64DjVuCdqhiy22UHnBNTwAQQCwMgxuADr3JBwamACzXVcxzBuc60NI+GJ9Q/wwG9l5Qgi8HxJbbsBwnv2CwBgxAAA3qiIO05NpBua4elBMg92SbgkdAQLkOdLI5jE/qAqKhnNtAACCAmBgGP5iAuiWZOi3MoZzbQAAggAZ9xIFyHfJBANSo64Z6bgMBgAAaCjkO4yCA9sS9FOU6fLmtZ63VoM9tIAAQQEMi4kAA96E3pOU6fLkNtA3s0j3xxqEQHgABNGQiDtdRU6TmOny5jRpH7tILAATQkIk4auQ6Qrnt4Sv+wqESFgABNKQijtJch7clCTm6acNQCQuAABpSEQfLdbBDb0jJdYRyG62ObqIVAAigIRdx6IfeEJvriMhtB4ZSOAAE0JCLOBBAPvSGmFw33HIbCAAE0JCMOPRDbwjluuGW20AAIICGZMSBAPKhN/hy3XDMbSAAEEBDNuLQj9/AlevwzrcN0dwGAgABNGQjDgSQD73BlutgR9bDchvyFZdDObeBAEAADemII5TrFpWtQ8lttD7gmp4AIICGdMRhy3Ww/QCgXAdaVIuc22AHXIP2EAzl3AYCAAHEPNQj7u2bvQ++/AtxiHK8rADiGyq9ZFi4Rx+8GIiRkRGc237+ZmGYlrMNHJGgpQvlc1wOXLhUN6QjDiCAhnyOg+U65ENv4Ad3bzTFyG20PnKXXgAggIZFxEEOvTGGH7+Bfjw+jA+SX75fZ8NQrttgACCAhkXEgYtMyKE3GLkOPbe9+cRZOBz8CxBAwwpZmdbt/7Rb6f//o9L/n27U/K+u0Q6mQXyQuK1F7fzh4leAAGIaThGHfOgNKJft61yEktsG4ugmWgGAABpWEYd+EAAs0gbiWEJaA4AAGlYRBwLIBwHAwHDLbSAAEEDDEoHqMlhdN9zqNhgACCCm4RhxyLluuOY2gAAa1rkO1KIcjrkNBAACiGm4Rhwol8V2Bwzb3AYQQMMaAftxCsPVbwABBgBzt40X9DkcXAAAAABJRU5ErkJggg==" alt="">
+        <span><b>Lietuvos radijo mėgėjų draugija</b><small>LRMD · IARU narė</small></span>
+      </a>
+      <div class="tools">
+        <button class="tb" type="button" aria-label="Mažinti šriftą" disabled>A−</button>
+        <button class="tb big" type="button" aria-label="Didinti šriftą">A+</button>
+        <button class="tb menu" type="button" aria-expanded="false">Meniu</button>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Pagrindinis meniu">
+      <ul>
+        <li><a class="on" href="#">Pradžia</a></li>
+        <li><a href="#">Naujienos</a></li>
+        <li><a href="#">Pradėti</a></li>
+        <li><a href="#">Narystė</a></li>
+        <li><a href="#">Veikla</a></li>
+        <li><a href="#">Apie LRMD</a></li>
+        <li class="en"><a href="#" lang="en">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="sheet">
+    <section class="pad">
+      <div class="hero">
+        <div>
+          <h1>Lietuvos radijo mėgėjų bendruomenė</h1>
+          <p class="lead">Vienijame radijo mėgėjus, rengiame varžybas ir sąskrydžius, aptarnaujame QSL biurą ir padedame pradedantiesiems.</p>
+        </div>
+        <div class="photo">[Tikra nuotrauka: sąskrydis, stotis ar varžybų komanda]</div>
+      </div>
+      <ul class="doors">
+        <li><a class="door gold" href="#"><b>Tapti radijo mėgėju</b><span>Ko mokytis, kur laikyti egzaminą, kaip gauti šaukinį</span></a></li>
+        <li><a class="door" href="#"><b>Narystė ir mokestis</b><span>Kaip įstoti, kiek kainuoja, kaip sumokėti</span></a></li>
+        <li><a class="door" href="#"><b>QSL biuras</b><span>Trečiadieniais 17.15–18.00, Gelvonų g. 33</span></a></li>
+        <li><a class="door" href="#"><b>Varžybos ir diplomai</b><span>TB čempionatas, WAL, Vytautas Magnus, UTB, ARDF</span></a></li>
+      </ul>
+    </section>
+
+    <div class="two pad">
+      <section>
+        <h2 class="band">Naujienos</h2>
+        <ul class="news">
+          <li><span class="d">2026-11-17</span><a href="#">Valdybos posėdžio protokolas Nr. 18E</a><p>Paskelbtas naujausias valdybos posėdžio protokolas.</p></li>
+          <li><span class="d">2026-10</span><a href="#">Lietuvos TB čempionato 2026 rezultatai</a><p>Galutinės lentelės pagal grupes.</p></li>
+          <li><span class="d">2026-09</span><a href="#">Dėkojame už skirtą 1,2 % paramą</a><p>Surinkta 3 796 €. Lėšos skiriamos bendruomenės veiklai.</p></li>
+          <li><span class="d">2026-08</span><a href="#">LRMD apdovanojimas 2026</a><p>Kas įvertintas šiais metais ir už ką.</p></li>
+        </ul>
+        <a class="more" href="#">Visos naujienos</a>
+      </section>
+      <aside>
+        <section class="side">
+          <h2 class="band">QSL biuras</h2>
+          <dl class="rows">
+            <div><dt>Trečiadieniais</dt><dd>17.15–18.00</dd></div>
+            <div><dt>Adresas</dt><dd>Gelvonų g. 33, Vilnius</dd></div>
+            <div><dt>Koordinatorius</dt><dd>Rolandas LY4Q</dd></div>
+          </dl>
+          <a href="#">Daugiau apie QSL biurą</a>
+        </section>
+        <section class="side">
+          <h2 class="band">Nario mokestis</h2>
+          <p style="margin: 0 0 12px">Mokamas kartą per metus pavedimu.</p>
+          <a class="btn" href="#">Kaip sumokėti</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap fgrid">
+      <div><h2>Lietuvos radijo mėgėjų draugija</h2><p>Gelvonų g. 33-76<br>LT-07137 Vilnius</p></div>
+      <div><h2>Susisiekti</h2><p><a href="mailto:hq@lrmd.lt">hq@lrmd.lt</a></p><p>QSL biuras: <a href="tel:+37065757373" style="font-weight: 700">+370 657 57373</a></p></div>
+      <div><h2>Greitos nuorodos</h2><p><a href="#">Valdyba</a></p><p><a href="#">Protokolų archyvas</a></p><p><a href="#">Silent Key</a></p></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){var r=document.querySelector('[data-root]'),s=[20,22.4,25.6],i=0,
+b=r.querySelectorAll('.tb'),m=r.querySelector('.tb.menu'),n=r.querySelector('nav');
+function set(){r.style.setProperty('--fs',s[i]+'px');b[0].disabled=i===0;b[1].disabled=i===s.length-1;}
+b[0].onclick=function(){i=Math.max(0,i-1);set();};b[1].onclick=function(){i=Math.min(s.length-1,i+1);set();};
+if(m)m.onclick=function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o?'true':'false');};set();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "useRootPaddingAwareAlignments": false,
+    "color": {
+      "custom": false,
+      "customGradient": false,
+      "customDuotone": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "duotone": [],
+      "gradients": [],
+      "palette": [
+        {
+          "slug": "navy",
+          "name": "Mėlyna (A #25347F)",
+          "color": "#25347F"
+        },
+        {
+          "slug": "navy-dark",
+          "name": "Tamsiai mėlyna (A #17215A)",
+          "color": "#17215A"
+        },
+        {
+          "slug": "gold",
+          "name": "Auksinė (A #D9A51C)",
+          "color": "#D9A51C"
+        },
+        {
+          "slug": "cream",
+          "name": "Šiltas fonas (A #F2EAD6)",
+          "color": "#F2EAD6"
+        },
+        {
+          "slug": "paper",
+          "name": "Popierius (A #FFFDF6)",
+          "color": "#FFFDF6"
+        },
+        {
+          "slug": "ink",
+          "name": "Tekstas (A #1D1D1D)",
+          "color": "#1D1D1D"
+        },
+        {
+          "slug": "muted",
+          "name": "Pilkas tekstas (A #4B4F5A)",
+          "color": "#4B4F5A"
+        },
+        {
+          "slug": "line",
+          "name": "Linija (A #E3D9BD)",
+          "color": "#E3D9BD"
+        },
+        {
+          "slug": "white",
+          "name": "Balta",
+          "color": "#FFFFFF"
+        }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "defaultFontSizes": false,
+      "dropCap": false,
+      "fluid": false,
+      "fontStyle": false,
+      "fontWeight": false,
+      "letterSpacing": false,
+      "textDecoration": false,
+      "textTransform": false,
+      "fontSizes": [
+        {
+          "slug": "small",
+          "name": "Mažas",
+          "size": "0.9rem"
+        },
+        {
+          "slug": "normal",
+          "name": "Įprastas",
+          "size": "1rem"
+        },
+        {
+          "slug": "medium",
+          "name": "Didesnis",
+          "size": "1.1rem"
+        },
+        {
+          "slug": "large",
+          "name": "Didelis",
+          "size": "1.3rem"
+        },
+        {
+          "slug": "x-large",
+          "name": "Antraštė",
+          "size": "1.7rem"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1100px"
+    },
+    "spacing": {
+      "units": [
+        "px",
+        "rem",
+        "%"
+      ],
+      "customSpacingSize": false
+    },
+    "blocks": {
+      "core/button": {
+        "border": {
+          "radius": false
+        }
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#F2EAD6",
+      "text": "#1D1D1D"
+    },
+    "typography": {
+      "fontFamily": "\"Segoe UI\", system-ui, -apple-system, Roboto, Arial, sans-serif",
+      "fontSize": "1rem",
+      "lineHeight": "1.6"
+    },
+    "spacing": {
+      "blockGap": "1rem"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "#25347F"
+        },
+        "typography": {
+          "textDecoration": "underline"
+        }
+      },
+      "heading": {
+        "color": {
+          "text": "#25347F"
+        },
+        "typography": {
+          "fontFamily": "Georgia, \"Times New Roman\", serif",
+          "lineHeight": "1.2",
+          "fontWeight": "700"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "1.7rem"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "1.3rem"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "1.1rem"
+        }
+      },
+      "button": {
+        "color": {
+          "background": "#25347F",
+          "text": "#FFFFFF"
+        },
+        "border": {
+          "radius": "3px"
+        },
+        "typography": {
+          "fontWeight": "700"
+        }
+      },
+      "h4": {
+        "color": {
+          "text": "#D30D33"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Antraštė",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Poraštė",
+      "area": "footer"
+    }
+  ],
+  "customTemplates": []
+}
