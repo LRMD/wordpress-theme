@@ -2,7 +2,7 @@
 Theme Name: LRMD A (klasikinis)
 Theme URI: https://lrmd.lt/
 Description: Variantas A pagal 2026-11-24_LRMD_dizainas_A_Klasikinis.html. Pagrindas – tema C (viršutinis meniu iš WordPress, Polylang, A−/A+).
-Version: 1.3.8
+Version: 1.4.0
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
@@ -288,3 +288,16 @@ h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 700; margin: 0 0 .6rem; 
   /* telefone – paveikslėlis per visą plotį, tekstas po juo */
   .lrmd-article .wp-block-post-content :is(.alignleft, .alignright) { float: none; display: block; max-width: 100%; margin: .5em auto 1em; }
 }
+
+/* Silent Key obituary: link back to the index */
+.lrmd-obit-back { margin-top: 1.5rem; }
+
+/* In Memoriam index: search box (like the /mokejimai/ filter) */
+.lrmd-sk-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 1.2rem 0 1rem; }
+.lrmd-sk-filter[hidden], .lrmd-sk-empty[hidden], .lrmd-obit-list[hidden], .lrmd-obit-list li[hidden] { display: none; }
+.lrmd-sk-label { font-weight: 700; color: var(--navy); flex-basis: 100%; }
+.lrmd-sk-input { min-height: 52px; min-width: 18em; box-sizing: border-box; padding: 0 .8em; font: inherit; font-size: 1rem; color: inherit; background: var(--paper, #fffdf6); border: 2px solid var(--navy); border-radius: var(--radius, 3px); }
+.lrmd-sk-input:focus-visible { outline: 4px solid var(--gold); outline-offset: 2px; }
+.lrmd-sk-count { color: var(--muted, #555); font-size: .9rem; }
+.lrmd-sk-empty { font-weight: 700; color: var(--navy); }
+@media (max-width: 599px) { .lrmd-sk-input { min-width: 0; width: 100%; } }

@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LRMD2027_VERSION', '1.3.8' );
+define( 'LRMD2027_VERSION', '1.4.0' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-styles' );
@@ -481,4 +481,82 @@ add_shortcode( 'lrmd_board_menu', function () {
 	if ( '' === $items ) { return ''; }
 	$title = $en ? 'Board' : 'Valdyba';
 	return '<nav class="lrmd-subnav lrmd-board" aria-label="' . esc_attr( $title ) . '"><h2 class="lrmd-subnav-title">' . esc_html( $title ) . '</h2><ul>' . $items . '</ul></nav>';
+} );
+
+/**
+ * Silent Key obituaries (child pages of /silent-key/): a link back to the index at the end of the page.
+ * Skipped when the content already holds such a link (class lrmd-obit-back).
+ */
+add_filter( 'the_content', function ( $content ) {
+	if ( ! is_singular( 'page' ) || get_the_ID() !== get_queried_object_id() || false !== strpos( $content, 'lrmd-obit-back' ) ) {
+		return $content;
+	}
+	$parent = (int) wp_get_post_parent_id( get_the_ID() );
+	$index  = $parent ? get_post( $parent ) : null;
+	if ( ! $index || 'silent-key' !== $index->post_name || 0 !== (int) $index->post_parent ) {
+		return $content;
+	}
+	$text = lrmd_t( '← Grįžti į In Memoriam: LY Silent Key sąrašą', '← Back to In Memoriam: LY Silent Key' );
+	return $content . '<p class="lrmd-obit-back"><a href="' . esc_url( wp_make_link_relative( get_permalink( $index ) ) ) . '">' . esc_html( $text ) . '</a></p>';
+}, 20 );
+
+/*
+ * In Memoriam (LY Silent Key) index /silent-key/ and /en/silent-key/: search box (call sign, name, place).
+ * Every index entry gets data-calls with all call signs from the "Šaukinys:" line of its obituary
+ * (former and foreign calls such as DK1XT or UP2BFG), so they can be found too. The map is cached in
+ * a transient and rebuilt when an obituary is saved. Without JavaScript the box stays hidden.
+ */
+function lrmd_sk_is_index(): bool {
+	$p = get_queried_object();
+	return is_page() && $p instanceof WP_Post && 'silent-key' === $p->post_name && 0 === (int) $p->post_parent;
+}
+
+function lrmd_sk_calls_map(): array {
+	$map = get_transient( 'lrmd_sk_calls_v1' );
+	if ( is_array( $map ) ) {
+		return $map;
+	}
+	$map = array();
+	$ids = get_posts( array( 'post_type' => 'page', 'name' => 'silent-key', 'post_parent' => 0, 'post_status' => 'publish', 'fields' => 'ids', 'numberposts' => -1, 'lang' => '' ) );
+	foreach ( $ids as $index_id ) {
+		foreach ( get_posts( array( 'post_type' => 'page', 'post_parent' => $index_id, 'post_status' => 'publish', 'numberposts' => -1, 'lang' => '' ) ) as $p ) {
+			$calls = array( strtoupper( $p->post_name ) );
+			if ( preg_match( '#<strong>Šaukinys:</strong>([^<]*)#u', $p->post_content, $m ) ) {
+				preg_match_all( '#\b(?:[A-Z]{2,3}-[0-9]+|(?=[A-Z0-9]*[A-Z])[A-Z0-9]{1,3}[0-9][A-Z0-9]*)\b#', strtoupper( html_entity_decode( $m[1] ) ), $c );
+				$calls = array_merge( $calls, $c[0] );
+			}
+			$map[ $p->post_name ] = implode( ' ', array_unique( array_map( fn( $c ) => str_replace( '-', '', $c ), $calls ) ) );
+		}
+	}
+	set_transient( 'lrmd_sk_calls_v1', $map, DAY_IN_SECONDS );
+	return $map;
+}
+
+add_action( 'save_post_page', function () {
+	delete_transient( 'lrmd_sk_calls_v1' );
+} );
+
+add_filter( 'the_content', function ( $content ) {
+	if ( ! lrmd_sk_is_index() || get_the_ID() !== get_queried_object_id() || false === strpos( $content, 'lrmd-obit-list' ) ) {
+		return $content;
+	}
+	$map     = lrmd_sk_calls_map();
+	$content = preg_replace_callback( '#<li><a href="/silent-key/([^/"]+)/"#', function ( $m ) use ( $map ) {
+		return '<li data-calls="' . esc_attr( $map[ $m[1] ] ?? strtoupper( $m[1] ) ) . '"><a href="/silent-key/' . $m[1] . '/"';
+	}, $content );
+	$box = '<div class="lrmd-sk-filter" hidden>'
+		. '<label class="lrmd-sk-label" for="lrmd-sk-q">' . esc_html( lrmd_t( 'Ieškoti pagal šaukinį, vardą ar vietovę', 'Search by call sign, name or place' ) ) . '</label>'
+		. '<input type="search" id="lrmd-sk-q" class="lrmd-sk-input" placeholder="' . esc_attr( lrmd_t( 'pvz. LY2BO, DK1XT, Kaunas', 'e.g. LY2BO, DK1XT, Kaunas' ) ) . '" autocomplete="off" spellcheck="false">'
+		. '<span class="lrmd-sk-count" aria-live="polite" data-of="' . esc_attr( lrmd_t( 'iš', 'of' ) ) . '" data-found="' . esc_attr( lrmd_t( 'Rasta', 'Found' ) ) . '"></span>'
+		. '</div>'
+		. '<p class="lrmd-sk-empty" hidden>' . esc_html( lrmd_t( 'Nieko nerasta.', 'Nothing found.' ) ) . '</p>';
+	// After the intro paragraph, before the first year heading.
+	$pos = strpos( $content, '<h2' );
+	return false === $pos ? $box . $content : substr_replace( $content, $box, $pos, 0 );
+}, 20 );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( lrmd_sk_is_index() ) {
+		wp_enqueue_script( 'lrmd-silent-key', get_theme_file_uri( 'assets/silent-key.js' ), array(), LRMD2027_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
 } );
