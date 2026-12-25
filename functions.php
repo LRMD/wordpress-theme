@@ -515,6 +515,7 @@ require get_theme_file_path( 'inc/silent-key-list.php' );
 require get_theme_file_path( 'inc/silent-key-portrait.php' );
 if ( is_admin() ) {
 	require get_theme_file_path( 'inc/silent-key-admin.php' );
+	require get_theme_file_path( 'inc/silent-key-form.php' );
 }
 
 add_filter( 'the_content', function ( $content ) {

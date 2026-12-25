@@ -22,7 +22,7 @@ add_action( 'admin_menu', function () {
 
 function lrmd_sk_admin_list(): void {
 	$pages = lrmd_sk_obituaries( array( 'post_status' => LRMD_SK_STATES, 'orderby' => 'modified', 'order' => 'DESC' ) );
-	echo '<div class="wrap"><h1 class="wp-heading-inline">Silent Key</h1><hr class="wp-header-end">'
+	echo '<div class="wrap"><h1 class="wp-heading-inline">Silent Key</h1> <a href="' . esc_url( admin_url( 'admin.php?page=lrmd-silent-key-new' ) ) . '" class="page-title-action">Pridėti naują</a><hr class="wp-header-end">'
 		. '<p>Viršuje yra naujausi ir paskutiniai keisti įrašai. „Redaguoti“ atidaro žmogaus puslapį: pataisykite ir išsaugokite, viešas sąrašas pasikeis pats. Kai kas įrašyta dviejose vietose, todėl pakeiskite abi:</p>'
 		. '<ul class="ul-disc"><li><strong>Nuotrauka:</strong> sąraše rodomas „Specialusis paveikslėlis“ (angl. „Featured image“, dešinėje), žmogaus puslapyje – paveikslėlis tekste.</li>'
 		. '<li><strong>Šaukinys ir vardas:</strong> sąrašas ima iš puslapio pavadinimo, žmogaus puslapyje jie dar yra eilutėse „Šaukinys:“ ir „Vardas, pavardė:“. Jei šaukinys buvo klaidingas, pataisykite ir nuorodą (angl. „Slug“).</li>'
