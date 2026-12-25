@@ -53,7 +53,7 @@ function lrmd_sk_form_values(): array {
 	$get = fn( $key ) => trim( lrmd_sk_form_visible( sanitize_text_field( wp_unslash( $_POST[ $key ] ?? '' ) ) ) );
 	return array(
 		'call'   => mb_strtoupper( $get( 'sk_call' ) ),
-		'ex'     => mb_strtoupper( $get( 'sk_ex' ) ),
+		'other'  => mb_strtoupper( $get( 'sk_other' ) ),
 		'name'   => $get( 'sk_name' ),
 		'born'   => $get( 'sk_born' ),
 		'died'   => $get( 'sk_died' ),
@@ -62,6 +62,15 @@ function lrmd_sk_form_values(): array {
 		'text'   => lrmd_sk_form_text( 'sk_text' ),
 		'source' => preg_replace( '#\s+#u', ' ', lrmd_sk_form_text( 'sk_source' ) ),
 	);
+}
+
+// The "Šaukinys:" line as in the other obituaries: "LY3ET, DK1XT", "LY1T (ex LY4BI, UP2PBI)" or "LY3ET, DK1XT (ex UP2ABC)".
+function lrmd_sk_form_calls( string $call, string $other ): string {
+	$parts = preg_split( '#\bEX\b\.?:?#u', str_replace( array( '(', ')' ), ' ', $other ), 2 );
+	$list  = fn( string $calls ) => implode( ', ', array_filter( array_map( 'trim', preg_split( '#[,;\s]+(?:EX\b\.?:?\s*)?#u', $calls ) ), 'strlen' ) );
+	$now   = $list( $parts[0] );
+	$ex    = $list( $parts[1] ?? '' );
+	return $call . ( '' === $now ? '' : ', ' . $now ) . ( '' === $ex ? '' : ' (ex ' . $ex . ')' );
 }
 
 // "1950-6-5" => "1950.06.05", "1950", "1950.06.xx" and "198x" stay, "" => "?". Null when it is not a date.
@@ -137,7 +146,7 @@ function lrmd_sk_form_content( array $v ): string {
 	$born  = lrmd_sk_form_date( $v['born'] );
 	$died  = lrmd_sk_form_date( $v['died'] );
 	$lines = array(
-		'Šaukinys'               => $v['call'] . ( '' === $v['ex'] ? '' : ' (ex ' . $v['ex'] . ')' ),
+		'Šaukinys'               => lrmd_sk_form_calls( $v['call'], $v['other'] ),
 		'Vardas, pavardė'        => $v['name'],
 		'Gimimo ir mirimo datos' => '?' === $born && '?' === $died ? 'nežinoma' : $born . ' – ' . $died,
 		'Gyvenvietė'             => $v['place'],
@@ -209,7 +218,7 @@ function lrmd_sk_form_same_calls( WP_Post $page ): array {
 
 function lrmd_sk_form_page(): void {
 	$posted = 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' );
-	$v      = $posted ? lrmd_sk_form_values() : array_fill_keys( array( 'call', 'ex', 'name', 'born', 'died', 'place', 'photo', 'text', 'source' ), '' );
+	$v      = $posted ? lrmd_sk_form_values() : array_fill_keys( array( 'call', 'other', 'name', 'born', 'died', 'place', 'photo', 'text', 'source' ), '' );
 	$errors = $posted ? lrmd_sk_form_errors( $v ) : array();
 	if ( ! lrmd_sk_form_is_photo( (int) $v['photo'] ) ) {
 		$v['photo'] = 0;
@@ -236,7 +245,7 @@ function lrmd_sk_form_page(): void {
 	wp_nonce_field( 'lrmd_sk_add' );
 	echo '<table class="form-table" role="presentation"><tbody>';
 	$row( 'call', 'Šaukinys *', '', 'required' );
-	$row( 'ex', 'Buvę šaukiniai', 'Nebūtina. Per kablelį: UP2ABC, RP2ABC. Pagal juos žmogų irgi ras paieška.' );
+	$row( 'other', 'Kiti šaukiniai', 'Nebūtina. Per kablelį, prieš buvusius parašykite „ex“. Pavyzdžiui: DK1XT arba ex UP2ABC, RP2ABC. Pagal juos žmogų irgi ras paieška.' );
 	$row( 'name', 'Vardas, pavardė *', '', 'required' );
 	$row( 'born', 'Gimimo data', 'Pavyzdžiui, 1950.06.15 arba tik 1950. Jei nežinoma, palikite tuščią.' );
 	$row( 'died', 'Mirimo data', 'Pavyzdžiui, 2026.12.24 arba tik 2026. Pagal metus žmogus patenka į sąrašo skyrių.' );
