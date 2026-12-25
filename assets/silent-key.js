@@ -12,10 +12,11 @@
 	var root = box.parentNode;
 
 	function fold(s) {
-		return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+		// "LY2BO – Vardas" pasted from a page title is the same as "LY2BO Vardas".
+		return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/(^|\s)[\-–—]+|[\-–—]+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
 	}
 	function callNorm(s) {
-		return String(s || '').replace(/[\s\-_\/]+/g, '').toUpperCase();
+		return String(s || '').replace(/[\s\-–—_\/]+/g, '').toUpperCase();
 	}
 
 	var items = [];
