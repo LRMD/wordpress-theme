@@ -11,9 +11,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// The index pages: /silent-key/ and /en/silent-key/.
+// The index pages: /silent-key/ and /en/silent-key/. One is enough to find the other, also if its address was changed.
 function lrmd_sk_index_ids(): array {
-	return get_posts( array( 'post_type' => 'page', 'name' => 'silent-key', 'post_parent' => 0, 'post_status' => 'publish', 'fields' => 'ids', 'numberposts' => -1, 'lang' => '' ) );
+	$ids = get_posts( array( 'post_type' => 'page', 'name' => 'silent-key', 'post_parent' => 0, 'post_status' => 'publish', 'fields' => 'ids', 'numberposts' => -1, 'lang' => '' ) );
+	if ( function_exists( 'pll_get_post_translations' ) ) {
+		foreach ( $ids as $id ) {
+			$ids = array_merge( $ids, array_filter( array_map( 'intval', array_values( pll_get_post_translations( $id ) ) ), fn( $t ) => 'publish' === get_post_status( $t ) ) );
+		}
+	}
+	return array_values( array_unique( $ids ) );
 }
 
 // All obituaries, published ones unless $query says otherwise.

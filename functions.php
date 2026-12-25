@@ -483,6 +483,18 @@ add_shortcode( 'lrmd_board_menu', function () {
 	return '<nav class="lrmd-subnav lrmd-board" aria-label="' . esc_attr( $title ) . '"><h2 class="lrmd-subnav-title">' . esc_html( $title ) . '</h2><ul>' . $items . '</ul></nav>';
 } );
 
+/*
+ * A page and its translation may have the same address: /silent-key/ and /en/silent-key/. WordPress does not know
+ * languages and would rename one of them to "silent-key-2" whenever it is saved.
+ */
+add_filter( 'wp_unique_post_slug', function ( $slug, $id, $status, $type, $parent, $original ) {
+	if ( $slug === $original || 'page' !== $type || ! function_exists( 'pll_get_post_translations' ) ) {
+		return $slug;
+	}
+	$same = get_posts( array( 'post_type' => array( 'page', 'attachment' ), 'name' => $original, 'post_parent' => $parent, 'post__not_in' => array( $id ), 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => -1, 'lang' => '' ) );
+	return $same && ! array_diff( $same, pll_get_post_translations( $id ) ) ? $original : $slug;
+}, 10, 6 );
+
 /**
  * Silent Key obituaries (child pages of /silent-key/): a link back to the index at the end of the page.
  * Skipped when the content already holds such a link (class lrmd-obit-back).
@@ -492,12 +504,11 @@ add_filter( 'the_content', function ( $content ) {
 		return $content;
 	}
 	$parent = (int) wp_get_post_parent_id( get_the_ID() );
-	$index  = $parent ? get_post( $parent ) : null;
-	if ( ! $index || 'silent-key' !== $index->post_name || 0 !== (int) $index->post_parent ) {
+	if ( ! $parent || ! in_array( $parent, lrmd_sk_index_ids(), true ) ) {
 		return $content;
 	}
 	$text = lrmd_t( '← Grįžti į In Memoriam: LY Silent Key sąrašą', '← Back to In Memoriam: LY Silent Key' );
-	return $content . '<p class="lrmd-obit-back"><a href="' . esc_url( wp_make_link_relative( get_permalink( $index ) ) ) . '">' . esc_html( $text ) . '</a></p>';
+	return $content . '<p class="lrmd-obit-back"><a href="' . esc_url( wp_make_link_relative( get_permalink( $parent ) ) ) . '">' . esc_html( $text ) . '</a></p>';
 }, 20 );
 
 /*
@@ -508,7 +519,7 @@ add_filter( 'the_content', function ( $content ) {
  */
 function lrmd_sk_is_index(): bool {
 	$p = get_queried_object();
-	return is_page() && $p instanceof WP_Post && 'silent-key' === $p->post_name && 0 === (int) $p->post_parent;
+	return is_page() && $p instanceof WP_Post && 0 === (int) $p->post_parent && in_array( $p->ID, lrmd_sk_index_ids(), true );
 }
 
 require get_theme_file_path( 'inc/silent-key-list.php' );
