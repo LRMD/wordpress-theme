@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LRMD2027_VERSION', '1.4.0' );
+define( 'LRMD2027_VERSION', '1.5.0' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-styles' );
