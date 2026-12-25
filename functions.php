@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LRMD2027_VERSION', '1.4.0' );
+define( 'LRMD2027_VERSION', '1.5.0' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-styles' );
@@ -483,6 +483,18 @@ add_shortcode( 'lrmd_board_menu', function () {
 	return '<nav class="lrmd-subnav lrmd-board" aria-label="' . esc_attr( $title ) . '"><h2 class="lrmd-subnav-title">' . esc_html( $title ) . '</h2><ul>' . $items . '</ul></nav>';
 } );
 
+/*
+ * A page and its translation may have the same address: /silent-key/ and /en/silent-key/. WordPress does not know
+ * languages and would rename one of them to "silent-key-2" whenever it is saved.
+ */
+add_filter( 'wp_unique_post_slug', function ( $slug, $id, $status, $type, $parent, $original ) {
+	if ( $slug === $original || 'page' !== $type || ! function_exists( 'pll_get_post_translations' ) ) {
+		return $slug;
+	}
+	$same = get_posts( array( 'post_type' => array( 'page', 'attachment' ), 'name' => $original, 'post_parent' => $parent, 'post__not_in' => array( $id ), 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => -1, 'lang' => '' ) );
+	return $same && ! array_diff( $same, pll_get_post_translations( $id ) ) ? $original : $slug;
+}, 10, 6 );
+
 /**
  * Silent Key obituaries (child pages of /silent-key/): a link back to the index at the end of the page.
  * Skipped when the content already holds such a link (class lrmd-obit-back).
@@ -492,58 +504,35 @@ add_filter( 'the_content', function ( $content ) {
 		return $content;
 	}
 	$parent = (int) wp_get_post_parent_id( get_the_ID() );
-	$index  = $parent ? get_post( $parent ) : null;
-	if ( ! $index || 'silent-key' !== $index->post_name || 0 !== (int) $index->post_parent ) {
+	if ( ! $parent || ! in_array( $parent, lrmd_sk_index_ids(), true ) ) {
 		return $content;
 	}
 	$text = lrmd_t( '← Grįžti į In Memoriam: LY Silent Key sąrašą', '← Back to In Memoriam: LY Silent Key' );
-	return $content . '<p class="lrmd-obit-back"><a href="' . esc_url( wp_make_link_relative( get_permalink( $index ) ) ) . '">' . esc_html( $text ) . '</a></p>';
+	return $content . '<p class="lrmd-obit-back"><a href="' . esc_url( wp_make_link_relative( get_permalink( $parent ) ) ) . '">' . esc_html( $text ) . '</a></p>';
 }, 20 );
 
 /*
  * In Memoriam (LY Silent Key) index /silent-key/ and /en/silent-key/: search box (call sign, name, place).
- * Every index entry gets data-calls with all call signs from the "Šaukinys:" line of its obituary
- * (former and foreign calls such as DK1XT or UP2BFG), so they can be found too. The map is cached in
- * a transient and rebuilt when an obituary is saved. Without JavaScript the box stays hidden.
+ * The list itself is built in inc/silent-key-list.php. Every entry has data-calls with all call signs from the
+ * "Šaukinys:" line of the obituary (former and foreign calls such as DK1XT or UP2BFG), so they can be found too.
+ * Without JavaScript the box stays hidden.
  */
 function lrmd_sk_is_index(): bool {
 	$p = get_queried_object();
-	return is_page() && $p instanceof WP_Post && 'silent-key' === $p->post_name && 0 === (int) $p->post_parent;
+	return is_page() && $p instanceof WP_Post && 0 === (int) $p->post_parent && in_array( $p->ID, lrmd_sk_index_ids(), true );
 }
 
-function lrmd_sk_calls_map(): array {
-	$map = get_transient( 'lrmd_sk_calls_v1' );
-	if ( is_array( $map ) ) {
-		return $map;
-	}
-	$map = array();
-	$ids = get_posts( array( 'post_type' => 'page', 'name' => 'silent-key', 'post_parent' => 0, 'post_status' => 'publish', 'fields' => 'ids', 'numberposts' => -1, 'lang' => '' ) );
-	foreach ( $ids as $index_id ) {
-		foreach ( get_posts( array( 'post_type' => 'page', 'post_parent' => $index_id, 'post_status' => 'publish', 'numberposts' => -1, 'lang' => '' ) ) as $p ) {
-			$calls = array( strtoupper( $p->post_name ) );
-			if ( preg_match( '#<strong>Šaukinys:</strong>([^<]*)#u', $p->post_content, $m ) ) {
-				preg_match_all( '#\b(?:[A-Z]{2,3}-[0-9]+|(?=[A-Z0-9]*[A-Z])[A-Z0-9]{1,3}[0-9][A-Z0-9]*)\b#', strtoupper( html_entity_decode( $m[1] ) ), $c );
-				$calls = array_merge( $calls, $c[0] );
-			}
-			$map[ $p->post_name ] = implode( ' ', array_unique( array_map( fn( $c ) => str_replace( '-', '', $c ), $calls ) ) );
-		}
-	}
-	set_transient( 'lrmd_sk_calls_v1', $map, DAY_IN_SECONDS );
-	return $map;
+require get_theme_file_path( 'inc/silent-key-list.php' );
+require get_theme_file_path( 'inc/silent-key-portrait.php' );
+if ( is_admin() ) {
+	require get_theme_file_path( 'inc/silent-key-admin.php' );
+	require get_theme_file_path( 'inc/silent-key-form.php' );
 }
-
-add_action( 'save_post_page', function () {
-	delete_transient( 'lrmd_sk_calls_v1' );
-} );
 
 add_filter( 'the_content', function ( $content ) {
 	if ( ! lrmd_sk_is_index() || get_the_ID() !== get_queried_object_id() || false === strpos( $content, 'lrmd-obit-list' ) ) {
 		return $content;
 	}
-	$map     = lrmd_sk_calls_map();
-	$content = preg_replace_callback( '#<li><a href="/silent-key/([^/"]+)/"#', function ( $m ) use ( $map ) {
-		return '<li data-calls="' . esc_attr( $map[ $m[1] ] ?? strtoupper( $m[1] ) ) . '"><a href="/silent-key/' . $m[1] . '/"';
-	}, $content );
 	$box = '<div class="lrmd-sk-filter" hidden>'
 		. '<label class="lrmd-sk-label" for="lrmd-sk-q">' . esc_html( lrmd_t( 'Ieškoti pagal šaukinį, vardą ar vietovę', 'Search by call sign, name or place' ) ) . '</label>'
 		. '<input type="search" id="lrmd-sk-q" class="lrmd-sk-input" placeholder="' . esc_attr( lrmd_t( 'pvz. LY2BO, DK1XT, Kaunas', 'e.g. LY2BO, DK1XT, Kaunas' ) ) . '" autocomplete="off" spellcheck="false">'

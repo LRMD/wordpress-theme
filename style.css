@@ -2,7 +2,7 @@
 Theme Name: LRMD A (klasikinis)
 Theme URI: https://lrmd.lt/
 Description: Variantas A pagal 2026-11-24_LRMD_dizainas_A_Klasikinis.html. Pagrindas – tema C (viršutinis meniu iš WordPress, Polylang, A−/A+).
-Version: 1.4.0
+Version: 1.5.0
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.2
@@ -301,3 +301,27 @@ h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 700; margin: 0 0 .6rem; 
 .lrmd-sk-count { color: var(--muted, #555); font-size: .9rem; }
 .lrmd-sk-empty { font-weight: 700; color: var(--navy); }
 @media (max-width: 599px) { .lrmd-sk-input { min-width: 0; width: 100%; } }
+
+/* In Memoriam index: portrait grid, one grid per year */
+.lrmd-article:has(.lrmd-obit-grid) { max-width: none; }
+.lrmd-article .wp-block-post-content .lrmd-obit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.8rem, 1fr)); gap: 1.6rem 1.1rem; max-width: none; margin: .8rem 0 2.2rem; padding: 0; }
+.lrmd-article .wp-block-post-content .lrmd-obit-grid[hidden] { display: none; }
+.lrmd-obit-grid > li { margin: 0; padding: 0; border: 0; line-height: 1.35; }
+.lrmd-obit-grid a { display: block; margin-bottom: .35rem; color: inherit; text-decoration: none; }
+.lrmd-obit-portrait { display: block; position: relative; max-width: 16rem; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: .45rem; background: var(--photo); border: 1px solid var(--dot); border-radius: var(--radius); }
+.lrmd-obit-portrait-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+.lrmd-obit-call { display: block; color: var(--navy); font-size: 1.08rem; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+.lrmd-obit-name { display: block; font-weight: 600; }
+.lrmd-obit-grid a:hover .lrmd-obit-call { text-decoration: none; }
+.lrmd-obit-grid a:hover .lrmd-obit-portrait { border-color: var(--navy); }
+.lrmd-obit-grid :is(.lrmd-obit-dates, .lrmd-obit-place) { display: block; font-size: .8rem; }
+.lrmd-obit-dates span { white-space: nowrap; }
+@media (max-width: 599px) {
+  /* two in a row, one on the narrowest phones or when the text is enlarged (A+) so much that long surnames would not fit */
+  .lrmd-article .wp-block-post-content .lrmd-obit-grid { grid-template-columns: repeat(auto-fill, minmax(max(6.4rem, 34%), 1fr)); gap: 1.3rem .8rem; }
+  .lrmd-obit-name { font-size: .9rem; }
+}
+@media print {
+  .lrmd-obit-grid > li { break-inside: avoid; }
+  .lrmd-article h2:has(+ .lrmd-obit-grid) { break-after: avoid; }
+}

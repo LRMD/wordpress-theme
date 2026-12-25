@@ -23,3 +23,10 @@ To roll back, upload the previous release zip the same way.
 
 - **Appearance → Menus → Manage Locations:** for each language, assign Pagrindinis meniu, Valdybos meniu, Sąskrydžių metų meniu and Varžybų meniu.
 - **Appearance → Customize → LRMD pradžios puslapis:** home page photo and LT/EN headline and intro. An empty field shows the default text.
+
+## Silent Key
+
+- **New obituary:** wp-admin → **Silent Key → Pridėti naują**. Fill in the call sign, name, dates, place, photo and text, then click **Paskelbti**. The page is created under `/silent-key/` and appears in the list under its year of death.
+- **Corrections:** wp-admin → **Silent Key**, find the person by call sign, name or place and click **Redaguoti**. Editors and administrators see all entries, drafts too, the last changed first. The photo is in two places, the featured image (list) and the text (the person's page), and so is the name: change both.
+- The public list is built from the obituary pages: call sign and name from the page title ("LY1ABC – Vardas Pavardė"), dates and place from the lines "Gimimo ir mirimo datos:" and "Gyvenvietė:", the portrait from the featured image. Entries without a featured image get a candle.
+- Only the introduction is edited on the `/silent-key/` page itself. Lists typed there under a year heading are replaced by the automatic one.
