@@ -512,6 +512,7 @@ function lrmd_sk_is_index(): bool {
 }
 
 require get_theme_file_path( 'inc/silent-key-list.php' );
+require get_theme_file_path( 'inc/silent-key-portrait.php' );
 
 add_filter( 'the_content', function ( $content ) {
 	if ( ! lrmd_sk_is_index() || get_the_ID() !== get_queried_object_id() || false === strpos( $content, 'lrmd-obit-list' ) ) {

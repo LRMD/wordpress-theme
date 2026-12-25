@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#f6b13c" stop-opacity=".45"/><stop offset="1" stop-color="#f6b13c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb52e"/><stop offset=".6" stop-color="#fff1c4"/><stop offset="1" stop-color="#e8902a"/></linearGradient>
+    <linearGradient id="wax" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e09a3a"/><stop offset=".35" stop-color="#a8641f"/><stop offset="1" stop-color="#4a270c"/></linearGradient>
+  </defs>
+  <rect width="200" height="250" fill="#150c06"/>
+  <circle cx="100" cy="105" r="95" fill="url(#glow)"/>
+  <rect x="80" y="150" width="40" height="100" rx="3" fill="url(#wax)"/>
+  <path d="M100 151v-14" stroke="#2a160a" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M100 66c4 22 13 34 13 51 0 13-6 22-13 22s-13-9-13-22c0-17 9-29 13-51z" fill="url(#flame)"/>
+</svg>

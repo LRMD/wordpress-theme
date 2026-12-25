@@ -69,14 +69,20 @@ function lrmd_sk_calls( WP_Post $p, string $call ): string {
 function lrmd_sk_list_html(): string {
 	$text  = fn( string $s ) => esc_html( wptexturize( $s ) );
 	$years = array();
-	foreach ( lrmd_sk_obituaries() as $p ) {
+	$pages = lrmd_sk_obituaries();
+	// Load all photos with one query instead of one per portrait.
+	_prime_post_caches( array_filter( array_map( 'get_post_thumbnail_id', $pages ) ), false, true );
+	foreach ( $pages as $p ) {
 		$d = lrmd_sk_details( $p );
 		if ( '' !== $p->post_password ) {
 			$d['call'] = $d['dates'] = $d['place'] = '';
 		}
+		// "LY1ABC – Vardas Pavardė": the call sign and the name go on separate lines.
+		$title = preg_split( '#\s+[-–—]\s+#u', html_entity_decode( $p->post_title, ENT_QUOTES | ENT_HTML5, 'UTF-8' ), 2 );
 		$years[ $d['year'] ][ $p->post_name . ' ' . $p->ID ] = '<li data-calls="' . esc_attr( lrmd_sk_calls( $p, $d['call'] ) ) . '"><a href="' . esc_url( wp_make_link_relative( get_permalink( $p ) ) ) . '">'
-			. $text( html_entity_decode( $p->post_title, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) . '</a>'
-			. ( '' === $d['dates'] ? '' : ' <span class="lrmd-obit-dates">' . $text( $d['dates'] ) . '</span>' )
+			. lrmd_sk_portrait( (int) get_post_thumbnail_id( $p ) ) . '<span class="lrmd-obit-call">' . $text( $title[0] ) . '</span>'
+			. ( isset( $title[1] ) ? ' <span class="lrmd-obit-name">' . $text( $title[1] ) . '</span>' : '' ) . '</a>'
+			. ( '' === $d['dates'] ? '' : ' <span class="lrmd-obit-dates">' . preg_replace( '#[\dx]{4}-[\dx]{1,2}-[\dx]{1,2}#', '<span>$0</span>', $text( $d['dates'] ) ) . '</span>' )
 			. ( '' === $d['place'] ? '' : ' <span class="lrmd-obit-place">' . $text( $d['place'] ) . '</span>' ) . '</li>';
 	}
 	// The latest year first, 0 (not known) last; by call sign within a year.
@@ -84,7 +90,7 @@ function lrmd_sk_list_html(): string {
 	$html = '';
 	foreach ( $years as $year => $items ) {
 		ksort( $items, SORT_STRING );
-		$html .= '<h2>' . ( $year ?: esc_html( lrmd_t( 'Mirimo metai nežinomi', 'Year unknown' ) ) ) . "</h2>\n<ul class=\"lrmd-obit-list\">\n" . implode( "\n", $items ) . "\n</ul>\n";
+		$html .= '<h2>' . ( $year ?: esc_html( lrmd_t( 'Mirimo metai nežinomi', 'Year unknown' ) ) ) . "</h2>\n<ul class=\"lrmd-obit-list lrmd-obit-grid\">\n" . implode( "\n", $items ) . "\n</ul>\n";
 	}
 	return $html;
 }
