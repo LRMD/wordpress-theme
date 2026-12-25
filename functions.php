@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LRMD2027_VERSION', '1.5.0' );
+define( 'LRMD2027_VERSION', '1.5.1' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-styles' );
@@ -24,6 +24,7 @@ add_action( 'after_setup_theme', function () {
 		'board'    => 'Valdybos meniu',
 		'hamfests' => 'Sąskrydžių metų meniu',
 		'contests' => 'Varžybų meniu',
+		'about'    => 'Apie LRMD meniu',
 	) );
 	// Šablonų dizaineris neturi siūlyti pilnų spalvų / šriftų rinkinių iš WP branduolio.
 	remove_theme_support( 'core-block-patterns' );
@@ -444,13 +445,13 @@ function lrmd_board_items(): array {
 }
 
 /*
- * Board menu items from the WordPress menu in location "board" (Appearance > Menus, one menu per language,
- * assigned by Polylang). Returns null when no menu is assigned, so the fixed list below is used instead.
+ * Side menu items from the WordPress menu in a theme location ("board" by default; Appearance > Menus, one menu
+ * per language, assigned by Polylang). Returns null when no menu is assigned, so the fixed list below is used instead.
  */
-function lrmd_board_menu_from_location( int $id ): ?string {
+function lrmd_board_menu_from_location( int $id, string $location = 'board' ): ?string {
 	$loc = get_nav_menu_locations(); // Polylang returns the menu of the current language
-	if ( empty( $loc['board'] ) ) { return null; }
-	$menu_items = wp_get_nav_menu_items( $loc['board'] );
+	if ( empty( $loc[ $location ] ) ) { return null; }
+	$menu_items = wp_get_nav_menu_items( $loc[ $location ] );
 	if ( ! $menu_items ) { return ''; }
 	$items = '';
 	foreach ( $menu_items as $mi ) {
@@ -481,6 +482,22 @@ add_shortcode( 'lrmd_board_menu', function () {
 	if ( '' === $items ) { return ''; }
 	$title = $en ? 'Board' : 'Valdyba';
 	return '<nav class="lrmd-subnav lrmd-board" aria-label="' . esc_attr( $title ) . '"><h2 class="lrmd-subnav-title">' . esc_html( $title ) . '</h2><ul>' . $items . '</ul></nav>';
+} );
+
+/*
+ * [lrmd_side_menu location="about"] – a right-hand menu box like the board menu, for any theme location
+ * (default "about", Apie LRMD meniu; used on /radijas/). Items and the box title (the menu's name) are edited in
+ * Appearance > Menus; title="…" overrides the name. Nothing is shown when the page's language has no menu there.
+ */
+add_shortcode( 'lrmd_side_menu', function ( $atts ) {
+	$a     = shortcode_atts( array( 'location' => 'about', 'title' => '' ), $atts, 'lrmd_side_menu' );
+	$items = lrmd_board_menu_from_location( (int) get_queried_object_id(), sanitize_key( $a['location'] ) );
+	if ( ! $items ) { return ''; }
+	$loc   = get_nav_menu_locations();
+	$menu  = wp_get_nav_menu_object( $loc[ sanitize_key( $a['location'] ) ] ?? 0 );
+	$title = '' !== $a['title'] ? $a['title'] : ( $menu ? $menu->name : '' );
+	return '<nav class="lrmd-subnav lrmd-side-menu" aria-label="' . esc_attr( $title ) . '">'
+		. ( '' !== $title ? '<h2 class="lrmd-subnav-title">' . esc_html( $title ) . '</h2>' : '' ) . '<ul>' . $items . '</ul></nav>';
 } );
 
 /*
