@@ -25,15 +25,17 @@ function lrmd_sk_photo_size( int $photo, string $size ): string {
 // No "auto" in the sizes attribute: it counts the width of the box only, and a landscape photo fills its height.
 add_filter( 'wp_img_tag_add_auto_sizes', fn( $add ) => $add && ! lrmd_sk_is_index() );
 
+// The part of the photo that is shown in the 4:5 frame.
+function lrmd_sk_portrait_style( int $photo ): string {
+	[ $x, $y, $zoom ] = lrmd_sk_portrait_focus( $photo );
+	// Zoom by the size of the image box, not by transform: the browser then picks a source file that is sharp enough.
+	return "object-position:{$x}% {$y}%" . ( $zoom > 1 ? sprintf( ';width:%1$s%%;height:%1$s%%;left:%2$s%%;top:%3$s%%', round( 100 * $zoom, 2 ), round( $x * ( 1 - $zoom ), 2 ), round( $y * ( 1 - $zoom ), 2 ) ) : '' );
+}
+
 function lrmd_sk_portrait( int $photo ): string {
 	$img = '';
 	if ( $photo ) {
-		[ $x, $y, $zoom ] = lrmd_sk_portrait_focus( $photo );
-		$style = "object-position:{$x}% {$y}%";
-		if ( $zoom > 1 ) {
-			// Zoom by the size of the image box, not by transform: the browser then picks a source file that is sharp enough.
-			$style .= sprintf( ';width:%1$s%%;height:%1$s%%;left:%2$s%%;top:%3$s%%', round( 100 * $zoom, 2 ), round( $x * ( 1 - $zoom ), 2 ), round( $y * ( 1 - $zoom ), 2 ) );
-		}
+		$zoom = lrmd_sk_portrait_focus( $photo )[2];
 		// The width the photo is drawn with: it covers a 4:5 box, which is about 45% of a phone screen (80% on the narrowest ones) or up to 240px wide.
 		$full  = (array) wp_get_attachment_metadata( $photo );
 		$cover = $zoom * max( 1, 1.25 * (int) ( $full['width'] ?? 1 ) / max( 1, (int) ( $full['height'] ?? 1 ) ) );
@@ -44,11 +46,11 @@ function lrmd_sk_portrait( int $photo ): string {
 			'loading'  => 'lazy',
 			'decoding' => 'async',
 			'sizes'    => sprintf( '(max-width: 340px) %dvw, (max-width: 599px) %dvw, %dpx', ceil( 80 * $cover ), ceil( 45 * $cover ), ceil( 240 * $cover ) ),
-			'style'    => $style,
+			'style'    => lrmd_sk_portrait_style( $photo ),
 		) );
 	}
 	if ( '' === $img ) {
-		$img = '<img class="lrmd-obit-portrait-img" src="' . esc_url( get_theme_file_uri( 'assets/silent-key-candle.svg' ) ) . '" width="200" height="250" alt="" loading="lazy" decoding="async">';
+		$img = '<img class="lrmd-obit-portrait-img" src="' . esc_url( get_theme_file_uri( 'assets/silent-key-candle.jpg' ) ) . '" width="400" height="500" alt="" loading="lazy" decoding="async">';
 	}
 	return '<span class="lrmd-obit-portrait">' . $img . '</span>';
 }
