@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LRMD2027_VERSION', '1.5.1' );
+define( 'LRMD2027_VERSION', '1.6.0' );
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-styles' );
@@ -544,6 +544,7 @@ require get_theme_file_path( 'inc/silent-key-portrait.php' );
 if ( is_admin() ) {
 	require get_theme_file_path( 'inc/silent-key-admin.php' );
 	require get_theme_file_path( 'inc/silent-key-form.php' );
+	require get_theme_file_path( 'inc/silent-key-edit.php' );
 }
 
 add_filter( 'the_content', function ( $content ) {

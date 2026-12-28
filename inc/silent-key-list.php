@@ -37,16 +37,32 @@ function lrmd_sk_obituaries( array $query = array() ): array {
 	return array_values( $pages );
 }
 
-// Call signs, dates, place and year of death from the "Šaukinys:", "Gimimo ir mirimo datos:" and "Gyvenvietė:" lines.
-function lrmd_sk_details( WP_Post $p ): array {
-	$text  = html_entity_decode( wp_strip_all_tags( preg_replace( '#<br\b[^>]*>|</(?:p|div|li|h\d)>#i', "\n", $p->post_content ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-	$text  = preg_replace( '#[^\S\n]+#u', ' ', $text );
-	$field = function ( string $label ) use ( $text ): string {
+/*
+ * The first lines of an obituary: "Šaukinys:", "Vardas, pavardė:", "Gimimo ir mirties datos:" and "Gyveno:".
+ * They are written with these names, and read also with the former ones and with others that editors may type.
+ */
+const LRMD_SK_LABELS = array( 'calls' => 'Šaukinys', 'name' => 'Vardas, pavardė', 'dates' => 'Gimimo ir mirties datos', 'place' => 'Gyveno' );
+const LRMD_SK_LABELS_READ = array(
+	'calls' => 'Šaukin(?:ys|iai)',
+	'name'  => 'Vardas,? (?:ir )?pavardė',
+	'dates' => 'Gimimo ir mir(?:ties|imo) dat(?:os|a)',
+	'place' => '(?:Gyveno|Gyvenvietė|(?:Paskutinė )?Gyvenamoji vieta)',
+);
+
+// The values of these lines as plain text, '' when there is none.
+function lrmd_sk_lines( string $content ): array {
+	$text = html_entity_decode( wp_strip_all_tags( preg_replace( '#<br\b[^>]*>|</(?:p|div|li|h\d)>#i', "\n", $content ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$text = preg_replace( '#[^\S\n]+#u', ' ', $text );
+	return array_map( function ( string $label ) use ( $text ): string {
 		$value = preg_match( '#^ ?' . $label . ' ?: ?(.*)$#mui', $text, $m ) ? trim( $m[1] ) : '';
 		return trim( preg_replace( '#^nežinoma\b#u', '', $value ) );
-	};
-	$dates = $field( 'Gimimo ir mirimo datos' );
-	return array( 'call' => $field( 'Šaukinys' ), 'dates' => $dates, 'place' => $field( 'Gyvenvietė' ), 'year' => lrmd_sk_death_year( $dates ) );
+	}, LRMD_SK_LABELS_READ );
+}
+
+// Call signs, dates, place and year of death.
+function lrmd_sk_details( WP_Post $p ): array {
+	$lines = lrmd_sk_lines( $p->post_content );
+	return array( 'call' => $lines['calls'], 'dates' => $lines['dates'], 'place' => $lines['place'], 'year' => lrmd_sk_death_year( $lines['dates'] ) );
 }
 
 /*
@@ -96,7 +112,7 @@ function lrmd_sk_list_html(): string {
 	$html = '';
 	foreach ( $years as $year => $items ) {
 		ksort( $items, SORT_STRING );
-		$html .= '<h2>' . ( $year ?: esc_html( lrmd_t( 'Mirimo metai nežinomi', 'Year unknown' ) ) ) . "</h2>\n<ul class=\"lrmd-obit-list lrmd-obit-grid\">\n" . implode( "\n", $items ) . "\n</ul>\n";
+		$html .= '<h2>' . ( $year ?: esc_html( lrmd_t( 'Mirties metai nežinomi', 'Year unknown' ) ) ) . "</h2>\n<ul class=\"lrmd-obit-list lrmd-obit-grid\">\n" . implode( "\n", $items ) . "\n</ul>\n";
 	}
 	return $html;
 }
@@ -113,7 +129,7 @@ add_filter( 'the_content', function ( $content ) {
 	// Lists typed by hand, also made of editor blocks: with the class lrmd-obit-list or right after a year heading.
 	$tags  = '(?:\s|&nbsp;|</?(?:strong|b|em|span|mark|a)\b[^>]*>)*';
 	$empty = '\s*(?:<p\b[^>]*>(?:\s|&nbsp;|<br\b[^>]*>)*</p>\s*)*';
-	$typed = '#(?|<h([2-4])\b[^>]*>' . $tags . '(?:(?:19|20)\d\d(?:\s*(?:m\.|metai))?|Mirimo metai nežinomi|Year unknown):?' . $tags . '</h\1>' . $empty . '<([uo]l)\b.*?</\2>'
+	$typed = '#(?|<h([2-4])\b[^>]*>' . $tags . '(?:(?:19|20)\d\d(?:\s*(?:m\.|metai))?|Mir(?:ties|imo) metai nežinomi|Year unknown):?' . $tags . '</h\1>' . $empty . '<([uo]l)\b.*?</\2>'
 		. '|(?:<h([2-4])\b[^>]*>[^<]*(?:<(?!/?h[2-4]\b)[^<]*)*</h\1>' . $empty . ')?<([uo]l)\b[^>]*\blrmd-obit-list\b.*?</\2>)#siu';
 	// The automatic list goes in the place of the first one, or after the introduction. Any other text stays.
 	$rest = $list;

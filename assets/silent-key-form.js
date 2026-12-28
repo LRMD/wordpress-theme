@@ -19,7 +19,10 @@
 	window.addEventListener('pageshow', function () { sent = false; });
 
 	var input = document.getElementById('sk_photo');
+	var box = document.getElementById('sk_photo_box');
 	var view = document.getElementById('sk_photo_view');
+	// The saved photo may have its own crop in the list, any other one is shown from the top centre.
+	var saved = { id: input.value, css: view.style.cssText };
 	var clear = document.getElementById('sk_photo_clear');
 	if (!window.wp || !wp.media) { return; }
 	var frame;
@@ -34,7 +37,13 @@
 	function show(a) {
 		input.value = a ? a.id : '';
 		if (a) { view.src = picture(a); } else { view.removeAttribute('src'); }
-		view.style.display = a ? 'block' : 'none';
+		view.style.cssText = saved.css;
+		if (a && String(a.id) !== saved.id) {
+			view.style.width = view.style.height = '100%';
+			view.style.left = view.style.top = '0';
+			view.style.objectPosition = '50% 0';
+		}
+		box.style.display = a ? 'block' : 'none';
 		clear.hidden = !a;
 	}
 	// The media window keeps old data of a photo that was cropped in another tab, so ask the server.
